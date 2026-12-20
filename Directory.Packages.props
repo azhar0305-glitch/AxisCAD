@@ -1,0 +1,20 @@
+<Project>
+  <!-- Central package management. Versions verified against nuget.org on 2026-12-16; see docs/DECISIONS.md (D-002, D-003). -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <CentralPackageTransitivePinningEnabled>false</CentralPackageTransitivePinningEnabled>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Rendering (MIT) -->
+    <PackageVersion Include="SkiaSharp" Version="4.159.0" />
+    <PackageVersion Include="SkiaSharp.Views.WPF" Version="4.159.0" />
+    <!-- DXF adapter (MIT), verified 2026-12-17; see D-028 -->
+    <PackageVersion Include="ACadSharp" Version="3.8.67" />
+    <!-- Testing (Apache-2.0) -->
+    <PackageVersion Include="xunit.v3" Version="4.0.4" />
+    <!-- Independent DXF reader for tests only (MIT), verified 2026-12-17; see D-028 -->
+    <PackageVersion Include="IxMilia.Dxf" Version="0.8.4" />
+    <!-- PDF reader (Apache-2.0), verified 2026-12-17: tests since D-030, shipped for PDF import since D-042 -->
+    <PackageVersion Include="PdfPig" Version="0.1.16" />
+  </ItemGroup>
+</Project>

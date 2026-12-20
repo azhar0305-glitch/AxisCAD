@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  TESTINGPLATFORM_TELEMETRY_OPTOUT: "1"
+  DOTNET_NOLOGO: "1"
+
+jobs:
+  windows:
+    name: Windows build and test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - name: Restore (locked)
+        run: dotnet restore AxisCAD.sln --locked-mode
+      - name: Build
+        run: dotnet build AxisCAD.sln -c Release --no-restore
+      - name: Test
+        run: dotnet test AxisCAD.sln -c Release --no-build
+      - name: Publish win-x64 (self-contained)
+        run: dotnet publish src/AxisCAD.Desktop/AxisCAD.Desktop.csproj -c Release -r win-x64 --self-contained true -o artifacts/publish/win-x64
+      - uses: actions/upload-artifact@v7
+        with:
+          name: axiscad-win-x64
+          path: artifacts/publish/win-x64
+          retention-days: 7
+
+  core-linux:
+    # Cross-platform check of the pure net10.0 core libraries (no WPF).
+    name: Core libraries on Linux
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - name: Test core projects
+        shell: bash
+        run: |
+          for p in Geometry Model Commands IO; do
+            dotnet test tests/AxisCAD.$p.Tests/AxisCAD.$p.Tests.csproj -c Release
+          done

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- DXF adapter (IO-02). ACadSharp is used only through its DXF reader/writer; see docs/DECISIONS.md D-028. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="ACadSharp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AxisCAD.Geometry\AxisCAD.Geometry.csproj" />
+    <ProjectReference Include="..\AxisCAD.Model\AxisCAD.Model.csproj" />
+    <ProjectReference Include="..\AxisCAD.IO.Native\AxisCAD.IO.Native.csproj" />
+  </ItemGroup>
+</Project>

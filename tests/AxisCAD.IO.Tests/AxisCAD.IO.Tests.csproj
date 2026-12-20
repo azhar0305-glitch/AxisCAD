@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Independent DXF implementation used only to cross-check the adapter (D-028). -->
+    <PackageReference Include="IxMilia.Dxf" />
+    <!-- Writes the test PDFs for the PDF import (D-042). -->
+    <PackageReference Include="PdfPig" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\AxisCAD.IO.Native\AxisCAD.IO.Native.csproj" />
+    <ProjectReference Include="..\..\src\AxisCAD.IO.Dxf\AxisCAD.IO.Dxf.csproj" />
+    <ProjectReference Include="..\..\src\AxisCAD.IO.Pdf\AxisCAD.IO.Pdf.csproj" />
+    <ProjectReference Include="..\..\src\AxisCAD.Plotting\AxisCAD.Plotting.csproj" />
+  </ItemGroup>
+</Project>

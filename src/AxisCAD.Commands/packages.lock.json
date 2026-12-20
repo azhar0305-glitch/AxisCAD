@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "dependencies": {
+    "net10.0": {
+      "axiscad.geometry": {
+        "type": "Project"
+      },
+      "axiscad.model": {
+        "type": "Project",
+        "dependencies": {
+          "AxisCAD.Geometry": "[1.0.0-rc.1, )"
+        }
+      }
+    },
+    "net10.0/win-x64": {}
+  }
+}

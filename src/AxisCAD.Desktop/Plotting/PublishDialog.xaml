@@ -1,0 +1,36 @@
+<Window x:Class="AxisCAD.Desktop.Plotting.PublishDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:desktop="clr-namespace:AxisCAD.Desktop"
+        x:ClassModifier="internal"
+        Title="Publish sheets to PDF" Width="560" Height="460" MinWidth="420" MinHeight="320"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{DynamicResource PanelBrush}" Foreground="{DynamicResource TextBrush}"
+        FontFamily="Segoe UI" FontSize="12.5">
+  <DockPanel Margin="16">
+    <TextBlock DockPanel.Dock="Top" TextWrapping="Wrap" Margin="0,0,0,8"
+               Text="Ticked sheets are plotted in this order into one PDF file. Layouts use their own page setup; a model sheet prints its extents on the model page setup." />
+    <StackPanel DockPanel.Dock="Bottom">
+      <ProgressBar x:Name="Progress" Height="6" Margin="0,8,0,0" Visibility="Collapsed" />
+      <TextBlock x:Name="StatusText" desktop:LiveText.Mode="Polite" TextWrapping="Wrap" Margin="0,6,0,0" />
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+        <Button x:Name="PublishButton" Content="Publish…" IsDefault="True" MinWidth="90" Margin="0,0,8,0" Click="OnPublish" AutomationProperties.Name="Publish to PDF" />
+        <Button x:Name="CloseButton" Content="Close" IsCancel="True" MinWidth="90" Click="OnClose" />
+      </StackPanel>
+    </StackPanel>
+    <StackPanel DockPanel.Dock="Right" Margin="8,0,0,0" Width="130">
+      <Button x:Name="AddButton" Content="Add drawings…" Margin="0,0,0,6" Click="OnAdd" />
+      <Button x:Name="RemoveButton" Content="Remove" Margin="0,0,0,6" Click="OnRemove" />
+      <Button x:Name="UpButton" Content="Move up" Margin="0,0,0,6" Click="OnUp" />
+      <Button x:Name="DownButton" Content="Move down" Click="OnDown" />
+    </StackPanel>
+    <ListBox x:Name="SheetList" AutomationProperties.Name="Sheets to publish" SelectionMode="Single"
+             Background="{DynamicResource CanvasBrush}" Foreground="{DynamicResource TextBrush}" BorderBrush="{DynamicResource InputBorderBrush}">
+      <ListBox.ItemTemplate>
+        <DataTemplate>
+          <CheckBox IsChecked="{Binding Include, Mode=TwoWay}" Content="{Binding Label}" Foreground="{DynamicResource TextBrush}" AutomationProperties.Name="{Binding Label}" />
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+  </DockPanel>
+</Window>

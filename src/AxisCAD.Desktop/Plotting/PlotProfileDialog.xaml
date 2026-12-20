@@ -1,0 +1,61 @@
+<Window x:Class="AxisCAD.Desktop.Plotting.PlotProfileDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:desktop="clr-namespace:AxisCAD.Desktop"
+        x:ClassModifier="internal"
+        FocusManager.FocusedElement="{Binding ElementName=ProfileList}"
+        Title="Plot profiles" Width="560" Height="560" MinWidth="480" MinHeight="440"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{DynamicResource PanelBrush}" Foreground="{DynamicResource TextBrush}"
+        FontFamily="Segoe UI" FontSize="12.5">
+  <DockPanel Margin="14">
+    <TextBlock DockPanel.Dock="Top" TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}" Margin="0,0,0,10"
+               Text="A plot profile decides ink and line widths on paper. Pen rows replace the ink and/or weight of objects drawn in a given colour (#RRGGBB) or in the default foreground colour; then the colour mode applies. Built-in profiles cannot be changed: save a copy under a new name." />
+    <Grid DockPanel.Dock="Top">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <TextBlock VerticalAlignment="Center" Margin="0,2,10,2" Text="Profile" />
+      <ComboBox x:Name="ProfileList" Grid.Column="1" Margin="0,2" SelectionChanged="OnProfileSelected" AutomationProperties.Name="Profile to edit" />
+      <TextBlock Grid.Row="1" VerticalAlignment="Center" Margin="0,2,10,2" Text="Name" />
+      <TextBox x:Name="NameBox" Grid.Row="1" Grid.Column="1" Margin="0,2" Padding="3,2" AutomationProperties.Name="Profile name" />
+      <TextBlock Grid.Row="2" VerticalAlignment="Center" Margin="0,2,10,2" Text="Colour mode" />
+      <ComboBox x:Name="ModeCombo" Grid.Row="2" Grid.Column="1" Margin="0,2" AutomationProperties.Name="Colour mode">
+        <ComboBoxItem Content="Colour (object colours)" Tag="Color" />
+        <ComboBoxItem Content="Grayscale (luminance of each colour)" Tag="Grayscale" />
+        <ComboBoxItem Content="Monochrome (everything black)" Tag="Monochrome" />
+      </ComboBox>
+      <CheckBox x:Name="WeightsCheck" Grid.Row="3" Grid.Column="1" Margin="0,4" Foreground="{DynamicResource TextBrush}"
+                Content="Print layer lineweights (off: every line uses the default weight)" AutomationProperties.Name="Print layer lineweights" />
+      <TextBlock Grid.Row="4" VerticalAlignment="Center" Margin="0,2,10,2" Text="Default weight mm" />
+      <TextBox x:Name="DefaultWeightBox" Grid.Row="4" Grid.Column="1" Margin="0,2" Padding="3,2" AutomationProperties.Name="Default lineweight in millimetres"
+               ToolTip="Weight of lines whose layer has no lineweight; 0 is the thinnest line the device draws" />
+    </Grid>
+    <TextBlock DockPanel.Dock="Top" FontWeight="SemiBold" Margin="0,10,0,4" Text="Pen table" />
+    <StackPanel DockPanel.Dock="Bottom">
+      <TextBlock x:Name="ErrorText" desktop:LiveText.Mode="Assertive" Foreground="{DynamicResource ErrorBrush}" TextWrapping="Wrap" Margin="0,6,0,0" AutomationProperties.Name="Profile error" />
+      <TextBlock x:Name="StatusText" desktop:LiveText.Mode="Polite" TextWrapping="Wrap" Margin="0,4,0,0" />
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+        <Button x:Name="DeleteButton" Content="Delete" MinWidth="80" Margin="0,0,8,0" Click="OnDelete" AutomationProperties.Name="Delete profile" />
+        <Button x:Name="SaveButton" Content="Save" MinWidth="80" Margin="0,0,8,0" Click="OnSave" AutomationProperties.Name="Save profile" />
+        <Button Content="Close" MinWidth="80" IsCancel="True" AutomationProperties.Name="Close" />
+      </StackPanel>
+    </StackPanel>
+    <DataGrid x:Name="PenGrid" AutoGenerateColumns="False" CanUserAddRows="True" CanUserDeleteRows="True" HeadersVisibility="Column"
+              AutomationProperties.Name="Pen table">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Object colour (#RRGGBB or foreground)" Binding="{Binding Path=Source}" Width="2*" />
+        <DataGridTextColumn Header="Print colour (blank = keep)" Binding="{Binding Path=Output}" Width="3*" />
+        <DataGridTextColumn Header="Weight mm (blank = keep)" Binding="{Binding Path=Weight}" Width="2*" />
+      </DataGrid.Columns>
+    </DataGrid>
+  </DockPanel>
+</Window>

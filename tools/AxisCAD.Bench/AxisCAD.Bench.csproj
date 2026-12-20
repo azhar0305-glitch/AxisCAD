@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Performance baseline for V-02 / NFR-02. Not shipped; run with scripts/bench.ps1 (Release build). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\AxisCAD.Commands\AxisCAD.Commands.csproj" />
+    <ProjectReference Include="..\..\src\AxisCAD.Rendering\AxisCAD.Rendering.csproj" />
+    <ProjectReference Include="..\..\src\AxisCAD.IO.Native\AxisCAD.IO.Native.csproj" />
+  </ItemGroup>
+</Project>

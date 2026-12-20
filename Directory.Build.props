@@ -1,0 +1,41 @@
+<Project>
+  <!-- Shared build settings for every AxisCAD project. See docs/DECISIONS.md (D-004). -->
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Deterministic>true</Deterministic>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <Company>AxisCAD project</Company>
+    <Product>AxisCAD</Product>
+    <!-- Release candidate until every M6 gate is met (docs/PROGRESS.md); see CHANGELOG.md. -->
+    <Version>1.0.0-rc.2</Version>
+    <Copyright>Copyright (c) 2026 AxisCAD contributors. MIT License.</Copyright>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <!-- The release is published for win-x64 (scripts/publish.ps1). Declaring the runtime here keeps the lock files
+         identical for a plain restore and the publish restore, so both can run in locked mode (D-034). -->
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <!-- CI builds: reproducible paths and locked restore. -->
+  <PropertyGroup Condition="'$(GITHUB_ACTIONS)' == 'true' or '$(CI)' == 'true'">
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+    <RestoreLockedMode>true</RestoreLockedMode>
+  </PropertyGroup>
+
+  <!-- Test projects (convention: tests/*.Tests). -->
+  <PropertyGroup Condition="$(MSBuildProjectName.EndsWith('.Tests'))">
+    <OutputType>Exe</OutputType>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup Condition="$(MSBuildProjectName.EndsWith('.Tests'))">
+    <PackageReference Include="xunit.v3" />
+    <Using Include="Xunit" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,79 @@
+{
+  "version": 2,
+  "dependencies": {
+    "net10.0": {
+      "SkiaSharp.NativeAssets.macOS": {
+        "type": "Transitive",
+        "resolved": "4.159.0",
+        "contentHash": "s3n/xJPxbEFISW9bd+MJFtzpMxuKkF5LLEeFPQndhaC3m2FmAAJ9mvmpPBecCdzQc/r9GOv1eYgwSkd41vimVw=="
+      },
+      "SkiaSharp.NativeAssets.Win32": {
+        "type": "Transitive",
+        "resolved": "4.159.0",
+        "contentHash": "CaXGpYyLv7z3NDnZXmT2p+NeDJXFhjmcunNH9Q0rYS98iRYF2cNNK44YoF63oVYarFSNJzIPE+IyobGHG3TzsA=="
+      },
+      "axiscad.commands": {
+        "type": "Project",
+        "dependencies": {
+          "AxisCAD.Geometry": "[1.0.0-rc.1, )",
+          "AxisCAD.Model": "[1.0.0-rc.1, )"
+        }
+      },
+      "axiscad.geometry": {
+        "type": "Project"
+      },
+      "axiscad.io.native": {
+        "type": "Project",
+        "dependencies": {
+          "AxisCAD.Geometry": "[1.0.0-rc.1, )",
+          "AxisCAD.Model": "[1.0.0-rc.1, )"
+        }
+      },
+      "axiscad.model": {
+        "type": "Project",
+        "dependencies": {
+          "AxisCAD.Geometry": "[1.0.0-rc.1, )"
+        }
+      },
+      "axiscad.plotting": {
+        "type": "Project",
+        "dependencies": {
+          "AxisCAD.Geometry": "[1.0.0-rc.1, )",
+          "AxisCAD.IO.Native": "[1.0.0-rc.1, )",
+          "AxisCAD.Model": "[1.0.0-rc.1, )"
+        }
+      },
+      "axiscad.rendering": {
+        "type": "Project",
+        "dependencies": {
+          "AxisCAD.Geometry": "[1.0.0-rc.1, )",
+          "AxisCAD.Model": "[1.0.0-rc.1, )",
+          "AxisCAD.Plotting": "[1.0.0-rc.1, )",
+          "SkiaSharp": "[4.159.0, )"
+        }
+      },
+      "SkiaSharp": {
+        "type": "CentralTransitive",
+        "requested": "[4.159.0, )",
+        "resolved": "4.159.0",
+        "contentHash": "8vtRQYuOVdK9PzZ4R9bdyc9JCDclakO1JmMMSR90ODDaLnPRd1+7R3nAjCNWMIBJfsmPZ9hJNK356o3TETE6RQ==",
+        "dependencies": {
+          "SkiaSharp.NativeAssets.Win32": "4.159.0",
+          "SkiaSharp.NativeAssets.macOS": "4.159.0"
+        }
+      }
+    },
+    "net10.0/win-x64": {
+      "SkiaSharp.NativeAssets.macOS": {
+        "type": "Transitive",
+        "resolved": "4.159.0",
+        "contentHash": "s3n/xJPxbEFISW9bd+MJFtzpMxuKkF5LLEeFPQndhaC3m2FmAAJ9mvmpPBecCdzQc/r9GOv1eYgwSkd41vimVw=="
+      },
+      "SkiaSharp.NativeAssets.Win32": {
+        "type": "Transitive",
+        "resolved": "4.159.0",
+        "contentHash": "CaXGpYyLv7z3NDnZXmT2p+NeDJXFhjmcunNH9Q0rYS98iRYF2cNNK44YoF63oVYarFSNJzIPE+IyobGHG3TzsA=="
+      }
+    }
+  }
+}

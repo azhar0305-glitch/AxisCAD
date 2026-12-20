@@ -1,0 +1,22 @@
+<Window x:Class="AxisCAD.Desktop.ParagraphDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:desktop="clr-namespace:AxisCAD.Desktop"
+        FocusManager.FocusedElement="{Binding ElementName=ContentBox}"
+        Title="AxisCAD" Width="520" Height="340" MinWidth="360" MinHeight="220" ResizeMode="CanResizeWithGrip"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{DynamicResource PanelBrush}" Foreground="{DynamicResource TextBrush}"
+        FontFamily="Segoe UI" FontSize="12.5">
+  <DockPanel Margin="18">
+    <TextBlock x:Name="LabelText" DockPanel.Dock="Top" FontWeight="SemiBold" Margin="0,0,0,6" />
+    <TextBlock DockPanel.Dock="Top" Foreground="{DynamicResource MutedBrush}" Margin="0,0,0,8" TextWrapping="Wrap"
+               Text="Enter starts a new line. Ctrl+Enter or OK places the text. Characters outside the built-in font are drawn as boxes." />
+    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+      <TextBlock x:Name="ErrorText" desktop:LiveText.Mode="Assertive" Foreground="{DynamicResource ErrorBrush}" VerticalAlignment="Center" Margin="0,0,12,0" />
+      <Button Content="OK" MinWidth="80" Margin="0,0,8,0" Click="OnOk" />
+      <Button Content="Cancel" IsCancel="True" MinWidth="80" />
+    </StackPanel>
+    <TextBox x:Name="ContentBox" AcceptsReturn="True" AcceptsTab="False" TextWrapping="Wrap"
+             VerticalScrollBarVisibility="Auto" FontFamily="Consolas" FontSize="13" />
+  </DockPanel>
+</Window>

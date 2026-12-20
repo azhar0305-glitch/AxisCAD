@@ -1,0 +1,26 @@
+# Build outputs
+bin/
+obj/
+artifacts/
+TestResults/
+*.binlog
+
+# IDE / user state
+.vs/
+.vscode/*
+!.vscode/extensions.json
+*.user
+*.suo
+*.DotSettings.user
+.idea/
+
+# Local Claude settings (may contain machine-specific permissions)
+.claude/settings.local.json
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Local smoke-test evidence (screenshots/logs generated on a developer machine)
+smoke-output/

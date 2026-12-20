@@ -1,0 +1,30 @@
+{
+  "version": 2,
+  "dependencies": {
+    "net10.0": {
+      "ACadSharp": {
+        "type": "Direct",
+        "requested": "[3.8.67, )",
+        "resolved": "3.8.67",
+        "contentHash": "hL3lsR42QTV37+pVobmg0QZM5c4g9iGPK6r2qgSh86KADyyXnZku/CPsPi53lxVp4kxWfuoVt8k+w1AY8CsHMQ=="
+      },
+      "axiscad.geometry": {
+        "type": "Project"
+      },
+      "axiscad.io.native": {
+        "type": "Project",
+        "dependencies": {
+          "AxisCAD.Geometry": "[1.0.0-rc.1, )",
+          "AxisCAD.Model": "[1.0.0-rc.1, )"
+        }
+      },
+      "axiscad.model": {
+        "type": "Project",
+        "dependencies": {
+          "AxisCAD.Geometry": "[1.0.0-rc.1, )"
+        }
+      }
+    },
+    "net10.0/win-x64": {}
+  }
+}

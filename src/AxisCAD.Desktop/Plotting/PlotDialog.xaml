@@ -1,0 +1,175 @@
+<Window x:Class="AxisCAD.Desktop.Plotting.PlotDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:desktop="clr-namespace:AxisCAD.Desktop"
+        x:ClassModifier="internal"
+        xmlns:skia="clr-namespace:SkiaSharp.Views.WPF;assembly=SkiaSharp.Views.WPF"
+        Title="Plot" Width="1000" Height="700" MinWidth="780" MinHeight="420"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{DynamicResource PanelBrush}" Foreground="{DynamicResource TextBrush}"
+        FontFamily="Segoe UI" FontSize="12.5" Closing="OnClosing">
+  <Window.Resources>
+    <Style x:Key="Section" TargetType="TextBlock">
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Margin" Value="0,12,0,4" />
+      <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+    </Style>
+    <Style x:Key="Label" TargetType="TextBlock">
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="Margin" Value="0,2,8,2" />
+    </Style>
+    <!-- BasedOn keeps the application's themed control styles (Themes/Controls.xaml). -->
+    <Style TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+      <Setter Property="Margin" Value="0,2" />
+      <Setter Property="Padding" Value="3,2" />
+    </Style>
+    <Style TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
+      <Setter Property="Margin" Value="0,2" />
+    </Style>
+  </Window.Resources>
+  <Grid Margin="14">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="330" />
+      <ColumnDefinition Width="14" />
+      <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto" Focusable="False">
+      <StackPanel x:Name="SettingsPanel" Margin="0,0,8,0">
+        <TextBlock x:Name="SpaceText" FontWeight="SemiBold" TextWrapping="Wrap" />
+
+        <StackPanel x:Name="OutputSection">
+          <TextBlock Style="{StaticResource Section}" Text="Output" />
+          <ComboBox x:Name="TargetCombo" AutomationProperties.Name="Plot to" SelectionChanged="OnSettingChanged" />
+          <TextBlock x:Name="DriverNote" TextWrapping="Wrap" FontSize="11" Foreground="{DynamicResource MutedBrush}" Margin="0,2,0,0"
+                     Text="Printers: turn off any 'fit to page' or scaling option in the printer's own settings before checking distances on paper." />
+        </StackPanel>
+
+        <TextBlock Style="{StaticResource Section}" Text="Paper" />
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <TextBlock Style="{StaticResource Label}" Text="Size" />
+          <ComboBox x:Name="PaperCombo" Grid.Column="1" Grid.ColumnSpan="3" AutomationProperties.Name="Paper size" SelectionChanged="OnSettingChanged" />
+          <TextBlock Grid.Row="1" Style="{StaticResource Label}" Text="Width mm" />
+          <TextBox x:Name="PaperWidthBox" Grid.Row="1" Grid.Column="1" AutomationProperties.Name="Custom paper width in millimetres" TextChanged="OnSettingChanged" />
+          <TextBlock Grid.Row="1" Grid.Column="2" Style="{StaticResource Label}" Margin="8,2,8,2" Text="Height mm" />
+          <TextBox x:Name="PaperHeightBox" Grid.Row="1" Grid.Column="3" AutomationProperties.Name="Custom paper height in millimetres" TextChanged="OnSettingChanged" />
+          <StackPanel Grid.Row="2" Grid.ColumnSpan="4" Orientation="Horizontal" Margin="0,4,0,0">
+            <RadioButton x:Name="PortraitRadio" Content="Portrait" GroupName="Orientation" Margin="0,0,16,0" Foreground="{DynamicResource TextBrush}" Checked="OnSettingChanged" />
+            <RadioButton x:Name="LandscapeRadio" Content="Landscape" GroupName="Orientation" Foreground="{DynamicResource TextBrush}" Checked="OnSettingChanged" />
+          </StackPanel>
+        </Grid>
+
+        <TextBlock Style="{StaticResource Section}" Text="Margins (mm)" />
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <TextBlock Style="{StaticResource Label}" Text="Left" />
+          <TextBox x:Name="MarginLeftBox" Grid.Column="1" AutomationProperties.Name="Left margin in millimetres" TextChanged="OnSettingChanged" />
+          <TextBlock Grid.Column="2" Style="{StaticResource Label}" Margin="8,2,8,2" Text="Right" />
+          <TextBox x:Name="MarginRightBox" Grid.Column="3" AutomationProperties.Name="Right margin in millimetres" TextChanged="OnSettingChanged" />
+          <TextBlock Grid.Row="1" Style="{StaticResource Label}" Text="Bottom" />
+          <TextBox x:Name="MarginBottomBox" Grid.Row="1" Grid.Column="1" AutomationProperties.Name="Bottom margin in millimetres" TextChanged="OnSettingChanged" />
+          <TextBlock Grid.Row="1" Grid.Column="2" Style="{StaticResource Label}" Margin="8,2,8,2" Text="Top" />
+          <TextBox x:Name="MarginTopBox" Grid.Row="1" Grid.Column="3" AutomationProperties.Name="Top margin in millimetres" TextChanged="OnSettingChanged" />
+        </Grid>
+
+        <StackPanel x:Name="ModelSection">
+          <TextBlock Style="{StaticResource Section}" Text="Plot area" />
+          <ComboBox x:Name="AreaCombo" AutomationProperties.Name="Plot area" SelectionChanged="OnSettingChanged">
+            <ComboBoxItem Content="Extents (all plottable objects)" Tag="Extents" />
+            <ComboBoxItem Content="Display (what the canvas shows)" Tag="Display" />
+            <ComboBoxItem Content="Window (corners below)" Tag="Window" />
+          </ComboBox>
+          <Grid x:Name="WindowGrid">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <TextBlock Style="{StaticResource Label}" Text="Corner 1  X" />
+            <TextBox x:Name="WindowX1Box" Grid.Column="1" AutomationProperties.Name="Window first corner X" TextChanged="OnSettingChanged" />
+            <TextBlock Grid.Column="2" Style="{StaticResource Label}" Margin="8,2,8,2" Text="Y" />
+            <TextBox x:Name="WindowY1Box" Grid.Column="3" AutomationProperties.Name="Window first corner Y" TextChanged="OnSettingChanged" />
+            <TextBlock Grid.Row="1" Style="{StaticResource Label}" Text="Corner 2  X" />
+            <TextBox x:Name="WindowX2Box" Grid.Row="1" Grid.Column="1" AutomationProperties.Name="Window second corner X" TextChanged="OnSettingChanged" />
+            <TextBlock Grid.Row="1" Grid.Column="2" Style="{StaticResource Label}" Margin="8,2,8,2" Text="Y" />
+            <TextBox x:Name="WindowY2Box" Grid.Row="1" Grid.Column="3" AutomationProperties.Name="Window second corner Y" TextChanged="OnSettingChanged" />
+          </Grid>
+
+          <TextBlock Style="{StaticResource Section}" Text="Scale" />
+          <ComboBox x:Name="ScaleCombo" IsEditable="True" IsTextSearchEnabled="False" AutomationProperties.Name="Plot scale"
+                    ToolTip="Fit, or an exact scale such as 1:50, 1:100 or 1/4&quot;=1'-0&quot;. An exact scale is never shrunk to fit."
+                    SelectionChanged="OnSettingChanged" />
+          <CheckBox x:Name="CenterCheck" Content="Centre on the printable area" Margin="0,4,0,0" Foreground="{DynamicResource TextBrush}"
+                    Checked="OnSettingChanged" Unchecked="OnSettingChanged" />
+          <Grid x:Name="OffsetGrid">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Style="{StaticResource Label}" Text="Offset X mm" />
+            <TextBox x:Name="OffsetXBox" Grid.Column="1" AutomationProperties.Name="Offset X in millimetres" TextChanged="OnSettingChanged" />
+            <TextBlock Grid.Column="2" Style="{StaticResource Label}" Margin="8,2,8,2" Text="Y mm" />
+            <TextBox x:Name="OffsetYBox" Grid.Column="3" AutomationProperties.Name="Offset Y in millimetres" TextChanged="OnSettingChanged" />
+          </Grid>
+        </StackPanel>
+
+        <TextBlock Style="{StaticResource Section}" Text="Plot profile" />
+        <DockPanel>
+          <Button DockPanel.Dock="Right" Content="Edit…" MinWidth="60" Margin="6,2,0,2" Click="OnEditProfile"
+                  ToolTip="Create or change a plot profile (colour mode, lineweights, pen table)" AutomationProperties.Name="Edit plot profiles" />
+          <ComboBox x:Name="ProfileCombo" AutomationProperties.Name="Plot profile" SelectionChanged="OnSettingChanged" />
+        </DockPanel>
+        <TextBlock x:Name="ProfileNote" TextWrapping="Wrap" FontSize="11" Foreground="{DynamicResource MutedBrush}" Margin="0,2,0,0" />
+      </StackPanel>
+    </ScrollViewer>
+
+    <DockPanel Grid.Column="2">
+      <TextBlock x:Name="SummaryText" DockPanel.Dock="Top" TextWrapping="Wrap" Margin="0,0,0,6" />
+      <TextBlock x:Name="ErrorText" desktop:LiveText.Mode="Assertive" DockPanel.Dock="Bottom" TextWrapping="Wrap" Foreground="{DynamicResource ErrorBrush}" Margin="0,6,0,0" />
+      <TextBlock x:Name="WarningsText" DockPanel.Dock="Bottom" TextWrapping="Wrap" Foreground="{DynamicResource WarningBrush}" Margin="0,6,0,0" />
+      <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+        <skia:SKElement x:Name="Preview" PaintSurface="OnPaintPreview" AutomationProperties.Name="Plot preview" />
+      </Border>
+    </DockPanel>
+
+    <DockPanel Grid.Row="1" Grid.ColumnSpan="3" Margin="0,12,0,0">
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+        <Button x:Name="PrimaryButton" Content="Save PDF…" MinWidth="100" Margin="0,0,8,0" IsDefault="True" Click="OnPrimary" AutomationProperties.Name="Plot" />
+        <Button x:Name="CloseButton" Content="Cancel" MinWidth="90" IsCancel="True" AutomationProperties.Name="Cancel" />
+      </StackPanel>
+      <ProgressBar x:Name="Busy" DockPanel.Dock="Left" Width="120" Height="10" IsIndeterminate="True" Visibility="Collapsed" Margin="0,0,10,0" />
+      <TextBlock x:Name="StatusText" desktop:LiveText.Mode="Polite" VerticalAlignment="Center" TextWrapping="Wrap" />
+    </DockPanel>
+  </Grid>
+</Window>

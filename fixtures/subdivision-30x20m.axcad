@@ -1,0 +1,695 @@
+{
+  "format": "AxisCAD",
+  "schemaVersion": 3,
+  "documentId": "c6df80ec-859a-4767-b7aa-3e62be6152e0",
+  "units": "meter",
+  "settings": {
+    "currentLayer": "00000000-0000-0000-0000-000000000001",
+    "snapSpacing": 1,
+    "currentTextStyle": "00000000-0000-0000-0000-000000000101",
+    "currentDimStyle": "00000000-0000-0000-0000-000000000201"
+  },
+  "textStyles": [
+    {
+      "id": "00000000-0000-0000-0000-000000000101",
+      "name": "Standard",
+      "font": "AxisCAD Simplex",
+      "height": 0,
+      "widthFactor": 1,
+      "oblique": 0
+    }
+  ],
+  "dimStyles": [
+    {
+      "id": "00000000-0000-0000-0000-000000000201",
+      "name": "Standard",
+      "textHeight": 0.25,
+      "arrowSize": 0.25,
+      "arrow": "closed",
+      "extensionOffset": 0.0625,
+      "extensionExtend": 0.125,
+      "textGap": 0.0625,
+      "precision": 2,
+      "anglePrecision": 0,
+      "scale": 1
+    }
+  ],
+  "blocks": [],
+  "layers": [
+    {
+      "id": "00000000-0000-0000-0000-000000000001",
+      "name": "0",
+      "color": "foreground",
+      "visible": true,
+      "frozen": false,
+      "locked": false,
+      "plot": true,
+      "linetype": "Continuous"
+    }
+  ],
+  "entities": [
+    {
+      "type": "polyline",
+      "id": "67f201c8-65fa-4b0a-bc48-c43a4cb124f4",
+      "layer": "00000000-0000-0000-0000-000000000001",
+      "color": "byLayer",
+      "closed": true,
+      "vertices": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          30,
+          0,
+          0
+        ],
+        [
+          30,
+          20,
+          0
+        ],
+        [
+          0,
+          20,
+          0
+        ]
+      ]
+    },
+    {
+      "type": "polyline",
+      "id": "2004c0b2-430a-425c-b026-7d35b6835aaa",
+      "layer": "00000000-0000-0000-0000-000000000001",
+      "color": "byLayer",
+      "closed": true,
+      "vertices": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0
+        ],
+        [
+          6,
+          10,
+          0
+        ],
+        [
+          0,
+          10,
+          0
+        ]
+      ]
+    },
+    {
+      "type": "polyline",
+      "id": "ee4b0858-47a8-40c6-9fbf-8ef377e3967f",
+      "layer": "00000000-0000-0000-0000-000000000001",
+      "color": "byLayer",
+      "closed": true,
+      "vertices": [
+        [
+          6,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0
+        ],
+        [
+          12,
+          10,
+          0
+        ],
+        [
+          6,
+          10,
+          0
+        ]
+      ]
+    },
+    {
+      "type": "polyline",
+      "id": "c50b54ab-16ec-458f-bd28-3a34d8d14fd9",
+      "layer": "00000000-0000-0000-0000-000000000001",
+      "color": "byLayer",
+      "closed": true,
+      "vertices": [
+        [
+          12,
+          0,
+          0
+        ],
+        [
+          18,
+          0,
+          0
+        ],
+        [
+          18,
+          10,
+          0
+        ],
+        [
+          12,
+          10,
+          0
+        ]
+      ]
+    },
+    {
+      "type": "polyline",
+      "id": "9f7e25c9-b743-4039-92a5-d2a743b022cd",
+      "layer": "00000000-0000-0000-0000-000000000001",
+      "color": "byLayer",
+      "closed": true,
+      "vertices": [
+        [
+          18,
+          0,
+          0
+        ],
+        [
+          24,
+          0,
+          0
+        ],
+        [
+          24,
+          10,
+          0
+        ],
+        [
+          18,
+          10,
+          0
+        ]
+      ]
+    },
+    {
+      "type": "polyline",
+      "id": "5a11318d-4dc7-4b0b-b699-cdbeadead76c",
+      "layer": "00000000-0000-0000-0000-000000000001",
+      "color": "byLayer",
+      "closed": true,
+      "vertices": [
+        [
+          24,
+          0,
+          0
+        ],
+        [
+          30,
+          0,
+          0
+        ],
+        [
+          30,
+          10,
+          0
+        ],
+        [
+          24,
+          10,
+          0
+        ]
+      ]
+    },
+    {
+      "type": "polyline",
+      "id": "3d708b2f-3caa-433d-915d-6229c337c1c1",
+      "layer": "00000000-0000-0000-0000-000000000001",
+      "color": "byLayer",
+      "closed": true,
+      "vertices": [
+        [
+          0,
+          10,
+          0
+        ],
+        [
+          6,
+          10,
+          0
+        ],
+        [
+          6,
+          20,
+          0
+        ],
+        [
+          0,
+          20,
+          0
+        ]
+      ]
+    },
+    {
+      "type": "polyline",
+      "id": "43b792da-5c52-43e1-8edb-003ee0241a4c",
+      "layer": "00000000-0000-0000-0000-000000000001",
+      "color": "byLayer",
+      "closed": true,
+      "vertices": [
+        [
+          6,
+          10,
+          0
+        ],
+        [
+          12,
+          10,
+          0
+        ],
+        [
+          12,
+          20,
+          0
+        ],
+        [
+          6,
+          20,
+          0
+        ]
+      ]
+    },
+    {
+      "type": "polyline",
+      "id": "71112ea8-c789-446c-a3a4-5ca09110e295",
+      "layer": "00000000-0000-0000-0000-000000000001",
+      "color": "byLayer",
+      "closed": true,
+      "vertices": [
+        [
+          12,
+          10,
+          0
+        ],
+        [
+          18,
+          10,
+          0
+        ],
+        [
+          18,
+          20,
+          0
+        ],
+        [
+          12,
+          20,
+          0
+        ]
+      ]
+    },
+    {
+      "type": "polyline",
+      "id": "2cfc8a28-ea0d-4bb6-b976-4b8b5c8c31ca",
+      "layer": "00000000-0000-0000-0000-000000000001",
+      "color": "byLayer",
+      "closed": true,
+      "vertices": [
+        [
+          18,
+          10,
+          0
+        ],
+        [
+          24,
+          10,
+          0
+        ],
+        [
+          24,
+          20,
+          0
+        ],
+        [
+          18,
+          20,
+          0
+        ]
+      ]
+    },
+    {
+      "type": "polyline",
+      "id": "4590fd6b-41c9-46b0-9184-2fad94656b73",
+      "layer": "00000000-0000-0000-0000-000000000001",
+      "color": "byLayer",
+      "closed": true,
+      "vertices": [
+        [
+          24,
+          10,
+          0
+        ],
+        [
+          30,
+          10,
+          0
+        ],
+        [
+          30,
+          20,
+          0
+        ],
+        [
+          24,
+          20,
+          0
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b484bf18-c88e-473f-8245-88860484e929",
+      "layer": "00000000-0000-0000-0000-000000000001",
+      "color": "byLayer",
+      "position": [
+        2.5,
+        4.75
+      ],
+      "content": "P1",
+      "height": 0.5,
+      "rotation": 0,
+      "style": "00000000-0000-0000-0000-000000000101",
+      "hAlign": "left",
+      "vAlign": "baseline",
+      "wrapWidth": 0
+    },
+    {
+      "type": "text",
+      "id": "da77ea8e-a45a-4aba-8b81-0e47220cc059",
+      "layer": "00000000-0000-0000-0000-000000000001",
+      "color": "byLayer",
+      "position": [
+        8.5,
+        4.75
+      ],
+      "content": "P2",
+      "height": 0.5,
+      "rotation": 0,
+      "style": "00000000-0000-0000-0000-000000000101",
+      "hAlign": "left",
+      "vAlign": "baseline",
+      "wrapWidth": 0
+    },
+    {
+      "type": "text",
+      "id": "67aa7115-178e-4fed-a3a7-80d720e9cf98",
+      "layer": "00000000-0000-0000-0000-000000000001",
+      "color": "byLayer",
+      "position": [
+        14.5,
+        4.75
+      ],
+      "content": "P3",
+      "height": 0.5,
+      "rotation": 0,
+      "style": "00000000-0000-0000-0000-000000000101",
+      "hAlign": "left",
+      "vAlign": "baseline",
+      "wrapWidth": 0
+    },
+    {
+      "type": "text",
+      "id": "6a958b7d-965a-4728-b417-2b37b663a592",
+      "layer": "00000000-0000-0000-0000-000000000001",
+      "color": "byLayer",
+      "position": [
+        20.5,
+        4.75
+      ],
+      "content": "P4",
+      "height": 0.5,
+      "rotation": 0,
+      "style": "00000000-0000-0000-0000-000000000101",
+      "hAlign": "left",
+      "vAlign": "baseline",
+      "wrapWidth": 0
+    },
+    {
+      "type": "text",
+      "id": "65625090-3863-455e-a68a-022795d03f21",
+      "layer": "00000000-0000-0000-0000-000000000001",
+      "color": "byLayer",
+      "position": [
+        26.5,
+        4.75
+      ],
+      "content": "P5",
+      "height": 0.5,
+      "rotation": 0,
+      "style": "00000000-0000-0000-0000-000000000101",
+      "hAlign": "left",
+      "vAlign": "baseline",
+      "wrapWidth": 0
+    },
+    {
+      "type": "text",
+      "id": "7a28f4ed-4c6a-44ce-b04e-e58d04709189",
+      "layer": "00000000-0000-0000-0000-000000000001",
+      "color": "byLayer",
+      "position": [
+        2.5,
+        14.75
+      ],
+      "content": "P6",
+      "height": 0.5,
+      "rotation": 0,
+      "style": "00000000-0000-0000-0000-000000000101",
+      "hAlign": "left",
+      "vAlign": "baseline",
+      "wrapWidth": 0
+    },
+    {
+      "type": "text",
+      "id": "d5fe5dea-967c-4a97-b106-00f87d5d86e1",
+      "layer": "00000000-0000-0000-0000-000000000001",
+      "color": "byLayer",
+      "position": [
+        8.5,
+        14.75
+      ],
+      "content": "P7",
+      "height": 0.5,
+      "rotation": 0,
+      "style": "00000000-0000-0000-0000-000000000101",
+      "hAlign": "left",
+      "vAlign": "baseline",
+      "wrapWidth": 0
+    },
+    {
+      "type": "text",
+      "id": "768d6458-ef28-42e5-8aab-705a332077ff",
+      "layer": "00000000-0000-0000-0000-000000000001",
+      "color": "byLayer",
+      "position": [
+        14.5,
+        14.75
+      ],
+      "content": "P8",
+      "height": 0.5,
+      "rotation": 0,
+      "style": "00000000-0000-0000-0000-000000000101",
+      "hAlign": "left",
+      "vAlign": "baseline",
+      "wrapWidth": 0
+    },
+    {
+      "type": "text",
+      "id": "a6b04c6c-ae7a-49c8-9746-09cfaddd3245",
+      "layer": "00000000-0000-0000-0000-000000000001",
+      "color": "byLayer",
+      "position": [
+        20.5,
+        14.75
+      ],
+      "content": "P9",
+      "height": 0.5,
+      "rotation": 0,
+      "style": "00000000-0000-0000-0000-000000000101",
+      "hAlign": "left",
+      "vAlign": "baseline",
+      "wrapWidth": 0
+    },
+    {
+      "type": "text",
+      "id": "8ef56d15-1fef-4e87-9357-12b0cbd9ec12",
+      "layer": "00000000-0000-0000-0000-000000000001",
+      "color": "byLayer",
+      "position": [
+        26.5,
+        14.75
+      ],
+      "content": "P10",
+      "height": 0.5,
+      "rotation": 0,
+      "style": "00000000-0000-0000-0000-000000000101",
+      "hAlign": "left",
+      "vAlign": "baseline",
+      "wrapWidth": 0
+    },
+    {
+      "type": "dimension",
+      "id": "d9b6074d-4376-4f32-930f-dec11ca94e45",
+      "layer": "00000000-0000-0000-0000-000000000001",
+      "color": "byLayer",
+      "kind": "linear",
+      "p1": [
+        0,
+        0
+      ],
+      "p2": [
+        30,
+        0
+      ],
+      "p3": [
+        0,
+        0
+      ],
+      "linePoint": [
+        15,
+        -3
+      ],
+      "rotation": 0,
+      "style": "00000000-0000-0000-0000-000000000201",
+      "detached": false,
+      "ref1": {
+        "entity": "67f201c8-65fa-4b0a-bc48-c43a4cb124f4",
+        "feature": "vertex",
+        "index": 0
+      },
+      "ref2": {
+        "entity": "67f201c8-65fa-4b0a-bc48-c43a4cb124f4",
+        "feature": "vertex",
+        "index": 1
+      }
+    },
+    {
+      "type": "dimension",
+      "id": "5ffa13b8-3b23-4007-b178-7ebf20d01fa9",
+      "layer": "00000000-0000-0000-0000-000000000001",
+      "color": "byLayer",
+      "kind": "linear",
+      "p1": [
+        0,
+        0
+      ],
+      "p2": [
+        0,
+        20
+      ],
+      "p3": [
+        0,
+        0
+      ],
+      "linePoint": [
+        -3,
+        10
+      ],
+      "rotation": 1.5707963267948966,
+      "style": "00000000-0000-0000-0000-000000000201",
+      "detached": false,
+      "ref1": {
+        "entity": "67f201c8-65fa-4b0a-bc48-c43a4cb124f4",
+        "feature": "vertex",
+        "index": 0
+      },
+      "ref2": {
+        "entity": "67f201c8-65fa-4b0a-bc48-c43a4cb124f4",
+        "feature": "vertex",
+        "index": 3
+      }
+    },
+    {
+      "type": "dimension",
+      "id": "39873ddc-91c9-489a-8d42-f1af5b5801d8",
+      "layer": "00000000-0000-0000-0000-000000000001",
+      "color": "byLayer",
+      "kind": "linear",
+      "p1": [
+        0,
+        20
+      ],
+      "p2": [
+        6,
+        20
+      ],
+      "p3": [
+        0,
+        20
+      ],
+      "linePoint": [
+        3,
+        22
+      ],
+      "rotation": 0,
+      "style": "00000000-0000-0000-0000-000000000201",
+      "detached": false,
+      "ref1": {
+        "entity": "67f201c8-65fa-4b0a-bc48-c43a4cb124f4",
+        "feature": "vertex",
+        "index": 3
+      },
+      "ref2": {
+        "entity": "3d708b2f-3caa-433d-915d-6229c337c1c1",
+        "feature": "vertex",
+        "index": 2
+      }
+    },
+    {
+      "type": "hatch",
+      "id": "3f3c3470-3761-4ef9-b38b-3639e96ebfe4",
+      "layer": "00000000-0000-0000-0000-000000000001",
+      "color": "byLayer",
+      "pattern": {
+        "kind": "lines",
+        "angle": 0.7853981633974483,
+        "spacing": 0.5,
+        "scale": 1,
+        "origin": [
+          0,
+          0
+        ]
+      },
+      "loops": [
+        {
+          "vertices": [
+            [
+              24,
+              10,
+              0
+            ],
+            [
+              30,
+              10,
+              0
+            ],
+            [
+              30,
+              20,
+              0
+            ],
+            [
+              24,
+              20,
+              0
+            ]
+          ]
+        }
+      ],
+      "boundaries": [
+        "4590fd6b-41c9-46b0-9184-2fad94656b73"
+      ],
+      "detached": false
+    }
+  ]
+}

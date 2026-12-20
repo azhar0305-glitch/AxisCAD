@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Independent PDF reader used only to verify the writer's page size and paths (D-030). -->
+    <PackageReference Include="PdfPig" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\AxisCAD.Plotting\AxisCAD.Plotting.csproj" />
+    <ProjectReference Include="..\..\src\AxisCAD.IO.Native\AxisCAD.IO.Native.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,697 @@
+{
+  "format": "AxisCAD",
+  "schemaVersion": 3,
+  "documentId": "8e4c2418-a084-4cc7-b14b-44b6f1427a0c",
+  "units": "inch",
+  "settings": {
+    "currentLayer": "00000000-0000-0000-0000-000000000001",
+    "snapSpacing": 1,
+    "currentTextStyle": "00000000-0000-0000-0000-000000000101",
+    "currentDimStyle": "00000000-0000-0000-0000-000000000201"
+  },
+  "textStyles": [
+    {
+      "id": "00000000-0000-0000-0000-000000000101",
+      "name": "Standard",
+      "font": "AxisCAD Simplex",
+      "height": 0,
+      "widthFactor": 1,
+      "oblique": 0
+    }
+  ],
+  "dimStyles": [
+    {
+      "id": "00000000-0000-0000-0000-000000000201",
+      "name": "Standard",
+      "textHeight": 6,
+      "arrowSize": 6,
+      "arrow": "tick",
+      "extensionOffset": 1.5,
+      "extensionExtend": 3,
+      "textGap": 1.5,
+      "precision": 3,
+      "anglePrecision": 0,
+      "scale": 1
+    }
+  ],
+  "blocks": [
+    {
+      "id": "9f4136d5-fe94-40f3-b498-9b8bd99aebe9",
+      "name": "Door",
+      "basePoint": [
+        0,
+        0
+      ],
+      "entities": [
+        {
+          "type": "line",
+          "id": "7981725e-b55a-4311-b2a7-cd31614113c1",
+          "layer": "00000000-0000-0000-0000-000000000001",
+          "color": "byLayer",
+          "start": [
+            0,
+            0
+          ],
+          "end": [
+            0,
+            -36
+          ]
+        },
+        {
+          "type": "arc",
+          "id": "d4b898ae-5cb6-42f9-81cd-02bf86afa7fd",
+          "layer": "00000000-0000-0000-0000-000000000001",
+          "color": "byLayer",
+          "center": [
+            -1.4210854715202004E-14,
+            -2.842170943040401E-14
+          ],
+          "radius": 35.999999999999986,
+          "startAngle": 3.1415926535897922,
+          "sweep": 1.5707963267948983
+        }
+      ]
+    },
+    {
+      "id": "e4730748-ca98-4cbb-af9c-87a1a686a93e",
+      "name": "Bed",
+      "basePoint": [
+        0,
+        0
+      ],
+      "entities": [
+        {
+          "type": "polyline",
+          "id": "2968d484-530c-42e6-ad11-f87ce03233af",
+          "layer": "00000000-0000-0000-0000-000000000001",
+          "color": "byLayer",
+          "closed": true,
+          "vertices": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              60,
+              0,
+              0
+            ],
+            [
+              60,
+              80,
+              0
+            ],
+            [
+              0,
+              80,
+              0
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "id": "fedec5f8-5b60-487d-9ad4-651cd5fb2c6c",
+          "layer": "00000000-0000-0000-0000-000000000001",
+          "color": "byLayer",
+          "start": [
+            0,
+            70
+          ],
+          "end": [
+            60,
+            70
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6060081e-f392-446e-9778-c0cd85ddac49",
+      "name": "BedroomSet",
+      "basePoint": [
+        0,
+        0
+      ],
+      "entities": [
+        {
+          "type": "insert",
+          "id": "4d64a513-d64b-4fb6-9b60-0295748bad22",
+          "layer": "00000000-0000-0000-0000-000000000001",
+          "color": "byLayer",
+          "block": "e4730748-ca98-4cbb-af9c-87a1a686a93e",
+          "position": [
+            0,
+            0
+          ],
+          "scale": 1,
+          "rotation": 0,
+          "mirrored": false
+        },
+        {
+          "type": "polyline",
+          "id": "00f45378-aac8-4930-918d-528c12dd8a7e",
+          "layer": "00000000-0000-0000-0000-000000000001",
+          "color": "byLayer",
+          "closed": true,
+          "vertices": [
+            [
+              64,
+              0,
+              0
+            ],
+            [
+              82,
+              0,
+              0
+            ],
+            [
+              82,
+              18,
+              0
+            ],
+            [
+              64,
+              18,
+              0
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "id": "00000000-0000-0000-0000-000000000001",
+      "name": "0",
+      "color": "foreground",
+      "visible": true,
+      "frozen": false,
+      "locked": false,
+      "plot": true,
+      "linetype": "Continuous"
+    }
+  ],
+  "entities": [
+    {
+      "type": "polyline",
+      "id": "7394ecd7-4611-4eda-8ff4-7ed8c2f2690f",
+      "layer": "00000000-0000-0000-0000-000000000001",
+      "color": "byLayer",
+      "closed": true,
+      "vertices": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          432,
+          0,
+          0
+        ],
+        [
+          432,
+          336,
+          0
+        ],
+        [
+          0,
+          336,
+          0
+        ]
+      ]
+    },
+    {
+      "type": "polyline",
+      "id": "1dc13180-25ac-43d1-b3ba-b5c70ccfebb8",
+      "layer": "00000000-0000-0000-0000-000000000001",
+      "color": "byLayer",
+      "closed": true,
+      "vertices": [
+        [
+          6,
+          6,
+          0
+        ],
+        [
+          426,
+          6,
+          0
+        ],
+        [
+          426,
+          330,
+          0
+        ],
+        [
+          6,
+          330,
+          0
+        ]
+      ]
+    },
+    {
+      "type": "polyline",
+      "id": "7954288c-421d-4992-a18b-7dd31b6c5e59",
+      "layer": "00000000-0000-0000-0000-000000000001",
+      "color": "byLayer",
+      "closed": true,
+      "vertices": [
+        [
+          6,
+          6,
+          0
+        ],
+        [
+          150,
+          6,
+          0
+        ],
+        [
+          150,
+          150,
+          0
+        ],
+        [
+          6,
+          150,
+          0
+        ]
+      ]
+    },
+    {
+      "type": "polyline",
+      "id": "2d4bd1f3-512d-4174-8dda-ac3d298b28d4",
+      "layer": "00000000-0000-0000-0000-000000000001",
+      "color": "byLayer",
+      "closed": true,
+      "vertices": [
+        [
+          154,
+          6,
+          0
+        ],
+        [
+          298,
+          6,
+          0
+        ],
+        [
+          298,
+          150,
+          0
+        ],
+        [
+          154,
+          150,
+          0
+        ]
+      ]
+    },
+    {
+      "type": "polyline",
+      "id": "e562dd82-3252-4520-b33f-cedb5aab52af",
+      "layer": "00000000-0000-0000-0000-000000000001",
+      "color": "byLayer",
+      "closed": true,
+      "vertices": [
+        [
+          302,
+          6,
+          0
+        ],
+        [
+          398,
+          6,
+          0
+        ],
+        [
+          398,
+          102,
+          0
+        ],
+        [
+          302,
+          102,
+          0
+        ]
+      ]
+    },
+    {
+      "type": "polyline",
+      "id": "a0a344a4-a0f2-4bfa-82a1-5aa60325cb0c",
+      "layer": "00000000-0000-0000-0000-000000000001",
+      "color": "byLayer",
+      "closed": true,
+      "vertices": [
+        [
+          6,
+          154,
+          0
+        ],
+        [
+          426,
+          154,
+          0
+        ],
+        [
+          426,
+          330,
+          0
+        ],
+        [
+          6,
+          330,
+          0
+        ]
+      ]
+    },
+    {
+      "type": "hatch",
+      "id": "f98d6758-89ae-45f8-a574-151fd85c6931",
+      "layer": "00000000-0000-0000-0000-000000000001",
+      "color": "byLayer",
+      "pattern": {
+        "kind": "solid",
+        "angle": 0.7853981633974483,
+        "spacing": 6,
+        "scale": 1,
+        "origin": [
+          0,
+          0
+        ]
+      },
+      "loops": [
+        {
+          "vertices": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              432,
+              0,
+              0
+            ],
+            [
+              432,
+              336,
+              0
+            ],
+            [
+              0,
+              336,
+              0
+            ]
+          ]
+        },
+        {
+          "vertices": [
+            [
+              6,
+              6,
+              0
+            ],
+            [
+              426,
+              6,
+              0
+            ],
+            [
+              426,
+              330,
+              0
+            ],
+            [
+              6,
+              330,
+              0
+            ]
+          ]
+        }
+      ],
+      "boundaries": [
+        "7394ecd7-4611-4eda-8ff4-7ed8c2f2690f",
+        "1dc13180-25ac-43d1-b3ba-b5c70ccfebb8"
+      ],
+      "detached": false
+    },
+    {
+      "type": "hatch",
+      "id": "19a9e199-099f-459a-9ceb-ef9b9caed557",
+      "layer": "00000000-0000-0000-0000-000000000001",
+      "color": "byLayer",
+      "pattern": {
+        "kind": "cross",
+        "angle": 0,
+        "spacing": 12,
+        "scale": 1,
+        "origin": [
+          0,
+          0
+        ]
+      },
+      "loops": [
+        {
+          "vertices": [
+            [
+              302,
+              6,
+              0
+            ],
+            [
+              398,
+              6,
+              0
+            ],
+            [
+              398,
+              102,
+              0
+            ],
+            [
+              302,
+              102,
+              0
+            ]
+          ]
+        }
+      ],
+      "boundaries": [
+        "e562dd82-3252-4520-b33f-cedb5aab52af"
+      ],
+      "detached": false
+    },
+    {
+      "type": "insert",
+      "id": "8c5f4eef-6416-42c6-9c93-0fcb0076f79e",
+      "layer": "00000000-0000-0000-0000-000000000001",
+      "color": "byLayer",
+      "block": "9f4136d5-fe94-40f3-b498-9b8bd99aebe9",
+      "position": [
+        114,
+        150
+      ],
+      "scale": 1,
+      "rotation": 0,
+      "mirrored": false
+    },
+    {
+      "type": "insert",
+      "id": "8b719203-a792-43d1-809d-858b950bfb61",
+      "layer": "00000000-0000-0000-0000-000000000001",
+      "color": "byLayer",
+      "block": "9f4136d5-fe94-40f3-b498-9b8bd99aebe9",
+      "position": [
+        262,
+        150
+      ],
+      "scale": 1,
+      "rotation": 0,
+      "mirrored": false
+    },
+    {
+      "type": "insert",
+      "id": "6aa2a507-044e-4556-a384-0e5031015696",
+      "layer": "00000000-0000-0000-0000-000000000001",
+      "color": "byLayer",
+      "block": "9f4136d5-fe94-40f3-b498-9b8bd99aebe9",
+      "position": [
+        362,
+        102
+      ],
+      "scale": 1,
+      "rotation": 0,
+      "mirrored": false
+    },
+    {
+      "type": "insert",
+      "id": "a01c40e5-2934-45d9-8591-b288e3621995",
+      "layer": "00000000-0000-0000-0000-000000000001",
+      "color": "byLayer",
+      "block": "6060081e-f392-446e-9778-c0cd85ddac49",
+      "position": [
+        20,
+        20
+      ],
+      "scale": 1,
+      "rotation": 0,
+      "mirrored": false
+    },
+    {
+      "type": "insert",
+      "id": "2abe4949-e163-4fa2-b6cb-4da4af3519d1",
+      "layer": "00000000-0000-0000-0000-000000000001",
+      "color": "byLayer",
+      "block": "6060081e-f392-446e-9778-c0cd85ddac49",
+      "position": [
+        168,
+        20
+      ],
+      "scale": 1,
+      "rotation": 0,
+      "mirrored": false
+    },
+    {
+      "type": "text",
+      "id": "5b879f21-af80-4180-840c-2c66d19e52dd",
+      "layer": "00000000-0000-0000-0000-000000000001",
+      "color": "byLayer",
+      "position": [
+        24,
+        120
+      ],
+      "content": "BEDROOM 1",
+      "height": 6,
+      "rotation": 0,
+      "style": "00000000-0000-0000-0000-000000000101",
+      "hAlign": "left",
+      "vAlign": "baseline",
+      "wrapWidth": 0
+    },
+    {
+      "type": "text",
+      "id": "3be81c23-d187-4d1b-a64e-c3a5968df4e3",
+      "layer": "00000000-0000-0000-0000-000000000001",
+      "color": "byLayer",
+      "position": [
+        172,
+        120
+      ],
+      "content": "BEDROOM 2",
+      "height": 6,
+      "rotation": 0,
+      "style": "00000000-0000-0000-0000-000000000101",
+      "hAlign": "left",
+      "vAlign": "baseline",
+      "wrapWidth": 0
+    },
+    {
+      "type": "text",
+      "id": "50088da1-ac24-4968-a31e-c622fc65196e",
+      "layer": "00000000-0000-0000-0000-000000000001",
+      "color": "byLayer",
+      "position": [
+        320,
+        60
+      ],
+      "content": "BATH",
+      "height": 6,
+      "rotation": 0,
+      "style": "00000000-0000-0000-0000-000000000101",
+      "hAlign": "left",
+      "vAlign": "baseline",
+      "wrapWidth": 0
+    },
+    {
+      "type": "text",
+      "id": "da473734-d545-4a5e-8f4f-e54cf57f6552",
+      "layer": "00000000-0000-0000-0000-000000000001",
+      "color": "byLayer",
+      "position": [
+        24,
+        300
+      ],
+      "content": "LIVING / KITCHEN",
+      "height": 6,
+      "rotation": 0,
+      "style": "00000000-0000-0000-0000-000000000101",
+      "hAlign": "left",
+      "vAlign": "baseline",
+      "wrapWidth": 0
+    },
+    {
+      "type": "dimension",
+      "id": "9692cf6c-adff-4574-b4eb-d8b23c44da69",
+      "layer": "00000000-0000-0000-0000-000000000001",
+      "color": "byLayer",
+      "kind": "linear",
+      "p1": [
+        0,
+        0
+      ],
+      "p2": [
+        432,
+        0
+      ],
+      "p3": [
+        0,
+        0
+      ],
+      "linePoint": [
+        216,
+        -36
+      ],
+      "rotation": 0,
+      "style": "00000000-0000-0000-0000-000000000201",
+      "detached": false,
+      "ref1": {
+        "entity": "7394ecd7-4611-4eda-8ff4-7ed8c2f2690f",
+        "feature": "vertex",
+        "index": 0
+      },
+      "ref2": {
+        "entity": "7394ecd7-4611-4eda-8ff4-7ed8c2f2690f",
+        "feature": "vertex",
+        "index": 1
+      }
+    },
+    {
+      "type": "dimension",
+      "id": "2e988a5a-9655-4c80-8e77-f94a14ac7d46",
+      "layer": "00000000-0000-0000-0000-000000000001",
+      "color": "byLayer",
+      "kind": "linear",
+      "p1": [
+        432,
+        0
+      ],
+      "p2": [
+        432,
+        336
+      ],
+      "p3": [
+        432,
+        0
+      ],
+      "linePoint": [
+        468,
+        168
+      ],
+      "rotation": 1.5707963267948966,
+      "style": "00000000-0000-0000-0000-000000000201",
+      "detached": false,
+      "ref1": {
+        "entity": "7394ecd7-4611-4eda-8ff4-7ed8c2f2690f",
+        "feature": "vertex",
+        "index": 1
+      },
+      "ref2": {
+        "entity": "7394ecd7-4611-4eda-8ff4-7ed8c2f2690f",
+        "feature": "vertex",
+        "index": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+<Window x:Class="AxisCAD.Desktop.PdfImportDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:desktop="clr-namespace:AxisCAD.Desktop"
+        FocusManager.FocusedElement="{Binding ElementName=ScaleBox}"
+        Title="Import PDF" SizeToContent="WidthAndHeight" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{DynamicResource PanelBrush}" Foreground="{DynamicResource TextBrush}"
+        FontFamily="Segoe UI" FontSize="12.5">
+  <StackPanel Margin="18" Width="360">
+    <TextBlock x:Name="FileText" FontWeight="SemiBold" Margin="0,0,0,12" TextTrimming="CharacterEllipsis" />
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <Label Content="_Page" Target="{Binding ElementName=PageBox}" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" Padding="0,0,12,0" />
+      <ComboBox x:Name="PageBox" Grid.Column="1" Width="120" HorizontalAlignment="Left" AutomationProperties.Name="Page" />
+      <Label Grid.Row="1" Content="_Scale  1 :" Target="{Binding ElementName=ScaleBox}" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" Padding="0,10,12,0" />
+      <TextBox x:Name="ScaleBox" Grid.Row="1" Grid.Column="1" Width="120" HorizontalAlignment="Left" Margin="0,10,0,0" AutomationProperties.Name="Scale denominator" />
+    </Grid>
+    <TextBlock Foreground="{DynamicResource MutedBrush}" Margin="0,8,0,0" TextWrapping="Wrap"
+               Text="The scale the drawing was printed at. Real size = size on paper × this number: 100 for a plan at 1:100, 1 to keep paper size. You can also fix the size later with SCALE." />
+    <CheckBox x:Name="BlockBox" Margin="0,12,0,0" Content="Keep the page as one _block" AutomationProperties.Name="Keep the page as one block" />
+    <TextBlock Foreground="{DynamicResource MutedBrush}" Margin="0,8,0,0" TextWrapping="Wrap"
+               Text="Vector content only: lines, curves, fills and text. Scanned pages and pictures cannot be converted. Next, pick where the page's lower-left corner goes." />
+    <TextBlock x:Name="ErrorText" desktop:LiveText.Mode="Assertive" Foreground="{DynamicResource ErrorBrush}" Margin="0,8,0,0" TextWrapping="Wrap" Visibility="Collapsed" />
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+      <Button Content="Import" IsDefault="True" MinWidth="80" Margin="0,0,8,0" Click="OnOk" />
+      <Button Content="Cancel" IsCancel="True" MinWidth="80" />
+    </StackPanel>
+  </StackPanel>
+</Window>

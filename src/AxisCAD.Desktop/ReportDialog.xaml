@@ -1,0 +1,26 @@
+<Window x:Class="AxisCAD.Desktop.ReportDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        FocusManager.FocusedElement="{Binding ElementName=AcceptButton}"
+        Title="AxisCAD" Width="640" Height="460" MinWidth="420" MinHeight="300"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{DynamicResource PanelBrush}" Foreground="{DynamicResource TextBrush}"
+        FontFamily="Segoe UI" FontSize="12.5">
+  <DockPanel Margin="18">
+    <TextBlock x:Name="HeadingText" DockPanel.Dock="Top" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,0,8" />
+    <StackPanel x:Name="UnitsPanel" DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8" Visibility="Collapsed">
+      <TextBlock Text="Read the drawing's numbers as" VerticalAlignment="Center" Margin="0,0,8,0" />
+      <ComboBox x:Name="UnitsBox" MinWidth="140" AutomationProperties.Name="Drawing units for the import" />
+      <TextBlock Text="(nothing is rescaled)" Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center" Margin="8,0,0,0" />
+    </StackPanel>
+    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+      <Button x:Name="CopyButton" Content="Copy report" MinWidth="96" Margin="0,0,8,0" Click="OnCopy" />
+      <Button x:Name="AcceptButton" IsDefault="True" MinWidth="96" Margin="0,0,8,0" Click="OnAccept" />
+      <Button Content="Cancel" IsCancel="True" MinWidth="80" />
+    </StackPanel>
+    <TextBox x:Name="ReportBox" IsReadOnly="True" TextWrapping="NoWrap" FontFamily="Consolas"
+             VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+             Background="{DynamicResource CanvasBrush}" Foreground="{DynamicResource TextBrush}"
+             AutomationProperties.Name="Conversion report" />
+  </DockPanel>
+</Window>
