@@ -1275,6 +1275,14 @@ The user asked for the window to look like a commercial CAD product's. Copying i
 - Cause found by reading the code: `Bad_values_fall_back_individually_and_relative_paths_are_dropped` (IO tests) expected `C:\Drawings\plan.axcad` to be kept as a recent file. `PreferencesStore` keeps only fully qualified paths, and on Linux a drive-letter path is not one, so the test cannot pass there. The program is right; the test now uses an absolute path for the system it runs on (`/drawings/plan.axcad` off Windows).
 - Searched the Geometry, Model, Commands and IO tests and core code for other system-dependent paths: only RecoveryStore tests use a `C:\` path, and they store and read it back as text, which works on Linux.
 - Checked on Windows: IO tests 153 of 153 passed. Not yet checked on Linux (no WSL or Docker here); the next CI run will show whether other Linux-only failures remain.
+- Committed as 7eb2de6 and pushed as the second public commit dd98468 (no-reply author). CI run 50592145544: "Windows build and test" and "Core libraries on Linux" both passed.
+
+### Installers rebuilt with the licence files (2026-12-20)
+- Requested: "rebuild the installers". Built by scripts/package.ps1 from the clean tree at 7eb2de6 (the uncommitted-change check passed). Smoke test PASS: startup 2,774 ms, 1600x1000 window, user files untouched.
+- AxisCAD.exe version 1.0.0-rc.2+7eb2de6fcf6ab07df678ac516c38dd184e3a0da5, copyright "Copyright (c) 2026 AxisCAD contributors. MIT License."
+- The zip holds LICENSE, PRIVACY.md, THIRD_PARTY_NOTICES.md, CHANGELOG.md and the licenses folder; the installer takes the whole publish folder, so it installs the same files.
+- SHA-256: setup 5fe8b3abd5dda555747adf35bc4f023afb5326c60701d7464ae3cba6cd672450, zip 2e5c28690eaa633bca8345740f40e719aa8eff70d71e9337f2419d85af4ba49a. Unsigned.
+- Install test on this PC (same script as for 9f538fb, plus a check for LICENSE and PRIVACY.md): PASS, 30 checks. The installer hash matched SHA256SUMS.txt. The silent per-user install put the files, shortcut and .axcad association in place for the current user only, with nothing machine-wide. Opening the sample through the association showed 19 objects in inches and the Parametric tab. PLOT wrote a valid vector-only PDF, and AxisCAD closed with the drawing unchanged. The silent uninstall removed the program, shortcut, association and Apps entry, and kept the drawing, PDF, preferences and recovery folder. The user's Preferences.json was backed up first and restored. A first attempt stopped before installing anything, because the shell dropped a backslash in the release path; it was rerun with the path quoted.
 
 ### Remaining for the M6 gate
 - Narrator by ear: done 2026-12-19 (above), for the main window, the drawing and Layer colour.
