@@ -14,12 +14,14 @@ public partial class App : Application
     {
         DispatcherUnhandledException += OnUnhandledException;
         AppLog.Write($"startup version={AppVersion}");
+        RunningMarker.Create();
         base.OnStartup(e);
     }
 
     protected override void OnExit(ExitEventArgs e)
     {
         AppLog.Write("exit");
+        RunningMarker.Release();
         base.OnExit(e);
     }
 

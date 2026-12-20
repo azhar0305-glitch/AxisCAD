@@ -5,7 +5,10 @@
 ### Licence and project
 - AxisCAD is now open source under the MIT License (LICENSE). The installer and zip include LICENSE and PRIVACY.md.
 - Added a privacy statement (PRIVACY.md) and a code signing policy (CODE_SIGNING_POLICY.md) for an application to SignPath Foundation's free code signing for open source projects.
-- Added a GitHub Actions release workflow: from a version tag it tests, builds the installer and zip, and creates a draft release. The existing build-and-test workflow now uses the current action versions. Neither has run yet: the repository is not on GitHub.
+- Added a GitHub Actions release workflow: from a version tag it tests, builds the installer and zip, and creates a draft release. The existing build-and-test workflow now uses the current action versions. Both have run on GitHub (github.com/azhar0305-glitch/AxisCAD) and passed.
+
+### Installer
+- Setup and uninstall now refuse to go ahead while AxisCAD is open, and ask the user to close it. Before, uninstalling with AxisCAD open reported success but left the program files behind.
 
 ### Screen readers and keyboard
 - Narrator and other screen readers now read out the command prompt, each result and error, and status-bar messages such as "Grid off". The messages from one keystroke are read together. Errors interrupt; everything else waits its turn. Typed commands are not repeated back.

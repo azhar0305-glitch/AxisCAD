@@ -1284,7 +1284,28 @@ The user asked for the window to look like a commercial CAD product's. Copying i
 - SHA-256: setup 5fe8b3abd5dda555747adf35bc4f023afb5326c60701d7464ae3cba6cd672450, zip 2e5c28690eaa633bca8345740f40e719aa8eff70d71e9337f2419d85af4ba49a. Unsigned.
 - Install test on this PC (same script as for 9f538fb, plus a check for LICENSE and PRIVACY.md): PASS, 30 checks. The installer hash matched SHA256SUMS.txt. The silent per-user install put the files, shortcut and .axcad association in place for the current user only, with nothing machine-wide. Opening the sample through the association showed 19 objects in inches and the Parametric tab. PLOT wrote a valid vector-only PDF, and AxisCAD closed with the drawing unchanged. The silent uninstall removed the program, shortcut, association and Apps entry, and kept the drawing, PDF, preferences and recovery folder. The user's Preferences.json was backed up first and restored. A first attempt stopped before installing anything, because the shell dropped a backslash in the release path; it was rerun with the path quoted.
 
-### Remaining for the M6 gate
+### Tag v1.0.0-rc.2 and the GitHub-built installer (2026-12-20)
+- Requested: "tag v1.0.0-rc.2 and create the release". A lightweight tag (no tagger name or email) on the public commit 237a0eb was pushed on its own. The release workflow, run 50594216990, passed every step: the tag matched the version, then restore, build and tests, packaging (smoke test skipped on the runner), upload, and the draft release. That created a draft pre-release "AxisCAD 1.0.0-rc.2" with the installer, zip and SHA256SUMS.txt. It is not public until the maintainer publishes it.
+- The user downloaded the GitHub installer and SHA256SUMS.txt. The installer's SHA-256 01934e9005de11dc2b5ae156fcc1f373ca9e7424446f9abb81c72dc5cd9249a7 matches the list (zip bb306e3a…2c434f, not tested). It is unsigned (Authenticode: NotSigned). The browser held the download as "Unconfirmed": the warning an unsigned, rarely downloaded program gets.
+- Install test on this PC: PASS with 30 checks (12:26). The version is 1.0.0-rc.2+237a0eb, and every check was the same as for the local 7eb2de6 build.
+- Two earlier attempts failed while the user was using the PC:
+  - 12:17: another program came to the front, so the test stopped without sending keys.
+  - 12:19: keys sent to AxisCAD had no effect, most likely because focus moved straight after the check.
+  - Both cleaned up and restored Preferences.json.
+- Found by the 12:17 attempt: the cleanup uninstall ran while the test's AxisCAD was still open. It exited without error and removed the Apps entry, shortcut and association, but left all 78 program files, which Windows had locked. The leftover files were deleted by hand. The installer has no AppMutex or other running-program check: an open issue, not yet fixed.
+
+### Setup and uninstall refuse while AxisCAD runs (2026-12-20, D-059)
+- Requested: "yes" (fix the uninstall-while-open gap found above). AxisCAD now holds the named mutex `AxisCAD.Running` while it runs, and installer/AxisCAD.iss has `AppMutex=AxisCAD.Running`.
+- Tests: RunningMarkerTests, 2 of 2 passed (the marker exists while created; the installer names the same mutex). Build clean; full suite 1,012 tests, 1,011 passed, 1 skipped.
+- Trial installer built from the uncommitted change (package.ps1 -AllowUncommitted -SkipSmoke; not kept). On this PC:
+  - Silent per-user install: exit 0. AxisCAD opened from the installed copy, and the mutex was visible.
+  - Silent uninstall (/VERYSILENT /SUPPRESSMSGBOXES) while it ran: exit 1. The program files, uninstaller and Apps entry all stayed, and AxisCAD kept running.
+  - Silent setup while it ran: exit 1.
+  - After the trial's own AxisCAD was stopped, the mutex was gone and the uninstall removed everything (exit 0, folder gone). Preferences.json was backed up and restored.
+- Not observed: Inno Setup's interactive "currently running" OK/Cancel message, which is described in Inno Setup's AppMutex help.
+- The local install test script now stops its own AxisCAD if it does not close, before its cleanup uninstall.
+- Release: the draft GitHub release for tag v1.0.0-rc.2 was built from 237a0eb, without this fix.
+
 - Narrator by ear: done 2026-12-19 (above), for the main window, the drawing and Layer colour.
 - Physical 100-mm print check (carried over from M5; needs the user and a printer).
 - User decisions: the licence, and CI on a hosted runner (which needs a push).

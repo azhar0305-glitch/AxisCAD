@@ -36,6 +36,8 @@ ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0.19041
 ChangesAssociations=yes
+; Setup and Uninstall ask the user to close AxisCAD while it runs (src/AxisCAD.Desktop/RunningMarker.cs, D-059).
+AppMutex=AxisCAD.Running
 SetupIconFile=..\src\AxisCAD.Desktop\Assets\AxisCAD.ico
 UninstallDisplayIcon={app}\AxisCAD.exe
 UninstallDisplayName=AxisCAD {#AppVersion}
