@@ -1,5 +1,5 @@
 ; AxisCAD per-user installer (Inno Setup 6). Built by scripts/package.ps1, which passes:
-;   /DAppVersion=1.0.0-rc.2  /DAppNumericVersion=1.0.0.0  /DPublishDir=<self-contained publish folder>  /DOutputDir=<folder>
+;   /DAppVersion=1.0.0-rc.3  /DAppNumericVersion=1.0.0.0  /DPublishDir=<self-contained publish folder>  /DOutputDir=<folder>
 ; Decisions (D-033, D-034): no administrator rights, installs to %LOCALAPPDATA%\Programs\AxisCAD, unsigned,
 ; no licence page (MIT, D-058; LICENSE is installed with the program). Uninstall never touches drawings; it asks before removing preferences
 ; or recovery data, and keeps both when run silently.

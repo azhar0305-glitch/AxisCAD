@@ -14,7 +14,7 @@
     <Company>AxisCAD project</Company>
     <Product>AxisCAD</Product>
     <!-- Release candidate until every M6 gate is met (docs/PROGRESS.md); see CHANGELOG.md. -->
-    <Version>1.0.0-rc.2</Version>
+    <Version>1.0.0-rc.3</Version>
     <Copyright>Copyright (c) 2026 AxisCAD contributors. MIT License.</Copyright>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
     <!-- The release is published for win-x64 (scripts/publish.ps1). Declaring the runtime here keeps the lock files

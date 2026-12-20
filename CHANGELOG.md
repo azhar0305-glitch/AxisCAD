@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased (after rc.2)
+## 1.0.0-rc.3 — 2026-12-20 (release candidate, unsigned)
+
+Third release candidate and the first public one, built by GitHub Actions from github.com/azhar0305-glitch/AxisCAD. It contains everything in rc.2 plus the sections below. The drawing file format is the same as in rc.2 (the file and DXF code is unchanged). The open release items at the end still apply.
 
 ### Licence and project
 - AxisCAD is now open source under the MIT License (LICENSE). The installer and zip include LICENSE and PRIVACY.md.
