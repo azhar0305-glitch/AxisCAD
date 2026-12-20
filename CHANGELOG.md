@@ -164,4 +164,4 @@ First release candidate of AxisCAD for Windows 10 (version 2004 or later) and Wi
 ### Open release items (before 1.0.0)
 - Physical print check with a ruler.
 - Code signing: none. This build is **unsigned**, so Windows SmartScreen may warn when you run the installer, and on PCs with Smart App Control turned on Windows blocks the installer and AxisCAD.exe outright.
-- Licence: all rights reserved; a licence has not yet been chosen.
+- Licence: done in rc.3. AxisCAD is open source under the MIT License (LICENSE); rc.1 and rc.2 had no licence.
