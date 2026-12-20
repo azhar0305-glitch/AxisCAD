@@ -14,6 +14,21 @@ public sealed class CommandContext
     public CadDocument Document => _engine.Document;
     public SelectionSet Selection => _engine.Selection;
     public IViewController? View => _engine.View;
+    public Edit.IObjectClipboard? Clipboard => _engine.Clipboard;
+
+    public Blocks.IDrawingFileWriter? FileWriter => _engine.FileWriter;
+
+    public Edit.LayerIsolation? LayerIsolation
+    {
+        get => _engine.LayerIsolation;
+        set => _engine.LayerIsolation = value;
+    }
+
+    public Edit.ErasedObjects? LastErased
+    {
+        get => _engine.LastErased;
+        set => _engine.LastErased = value;
+    }
     public DrawingState State => Document.State;
     /// <summary>Units of the active space: drawing units in model space, millimetres on a layout.</summary>
     public LengthUnit Units => State.ActiveUnits;

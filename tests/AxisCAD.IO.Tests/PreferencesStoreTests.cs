@@ -33,6 +33,8 @@ public sealed class PreferencesStoreTests : IDisposable
             CrosshairSizePercent = 5,
             CrosshairColor = "#FFB000",
             ShowAxisIcon = false,
+            ZoomToNewObjects = false,
+            SelectGroups = false,
         }.WithRecent(File("a.axcad")).WithRecent(File("b.dxf"));
         var path = File("sub/Preferences.json");
         PreferencesStore.Save(path, p); // creates the folder

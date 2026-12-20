@@ -154,6 +154,7 @@ public abstract class SelectionEditCommand : CadCommand
     private static string PastTense(string verb) => verb switch
     {
         "Copy" => "copied",
+        "Align" => "aligned",
         "Mirror" => "mirrored",
         "Array" => "created",
         _ => verb.ToLowerInvariant() + "d",

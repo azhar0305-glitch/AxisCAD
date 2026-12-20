@@ -40,15 +40,33 @@ public class CommandEngineTests
     }
 
     [Fact]
-    public void Escape_before_finish_discards_all_staged_points()
+    public void Escape_keeps_the_segments_drawn_as_one_undo_step()
     {
         var (e, doc) = Create();
         Type(e, "L", "0,0", "5,0", "5,5");
         Assert.Empty(doc.State.Entities); // staged, not committed
         Assert.True(e.Cancel());
+        Assert.Equal(2, Lines(doc).Count);
+        Assert.True(e.IsIdle);
+        doc.Undo();
         Assert.Empty(doc.State.Entities);
         Assert.False(doc.CanUndo);
-        Assert.True(e.IsIdle);
+    }
+
+    [Fact]
+    public void Escape_after_only_the_first_point_creates_nothing()
+    {
+        var (e, doc) = Create();
+        Type(e, "L", "0,0");
+        Assert.True(e.Cancel());
+        Assert.Empty(doc.State.Entities);
+        Assert.False(doc.CanUndo);
+
+        Type(e, "PL", "0,0", "10,0", "10,10");
+        Assert.True(e.Cancel());
+        var pline = Assert.Single(doc.State.Entities.Values.OfType<PolylineEntity>());
+        Assert.Equal(3, pline.Vertices.Length);
+        Assert.False(pline.IsClosed);
     }
 
     [Fact]
@@ -208,12 +226,15 @@ public class CommandEngineTests
     }
 
     [Fact]
-    public void Starting_a_command_cancels_the_active_one_without_commit()
+    public void Starting_a_command_ends_the_active_one_keeping_what_it_drew()
     {
         var (e, doc) = Create();
         Type(e, "LINE", "0,0", "5,0");
         Assert.True(e.Start("CIRCLE"));
-        Assert.Empty(doc.State.Entities);
+        Assert.Single(Lines(doc)); // as Esc: the finished segment stays (D-062)
+        Type(e, "LINE", "0,0");
+        Assert.True(e.Start("CIRCLE"));
+        Assert.Single(Lines(doc));
         Assert.Equal("CIRCLE", e.Active!.Name);
     }
 

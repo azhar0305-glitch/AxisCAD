@@ -68,6 +68,8 @@ public partial class MainWindow
         }
 
         _showLineweights = p.ShowLineweights;
+        _zoomToNewObjects = p.ZoomToNewObjects;
+        _selectGroups = p.SelectGroups;
         _autosaveInterval = TimeSpan.FromMinutes(p.AutosaveMinutes);
         if (!p.DarkTheme)
         {
@@ -96,6 +98,8 @@ public partial class MainWindow
             CrosshairColor = _drafting.CrosshairColor?.ToHex(),
             ShowAxisIcon = _drafting.ShowAxisIcon,
             ShowLineweights = _showLineweights,
+            ZoomToNewObjects = _zoomToNewObjects,
+            SelectGroups = _selectGroups,
             // RibbonCollapsed is set only by the user's own hide/show click (not by the automatic hiding on short windows).
             ShowInspector = _toolToggles.Count > 0 ? Inspector.Visibility == Visibility.Visible : _preferences.ShowInspector,
             SnapModes = [.. Enum.GetValues<ObjectSnapModes>().Where(m => m is not ObjectSnapModes.None and not ObjectSnapModes.All && _drafting.Modes.HasFlag(m)).Select(m => m.ToString())],

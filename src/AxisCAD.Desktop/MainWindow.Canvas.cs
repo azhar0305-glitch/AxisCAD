@@ -102,6 +102,12 @@ public partial class MainWindow : IViewController
     /// <summary>Initial framing for an empty drawing, sized to the units (e.g. 1 m in mm, 20 ft in feet).</summary>
     private void FitDefaultArea()
     {
+        if (_active?.HomeArea is { } home)
+        {
+            _view = _view.Fit(home, 0.05, CommandOverlayHeight);
+            return;
+        }
+
         var extent = _document.State.Units switch
         {
             LengthUnit.Millimeter => 1000.0,
@@ -233,7 +239,7 @@ public partial class MainWindow : IViewController
             var a = _view.ScreenToWorld(start);
             var b = _view.ScreenToWorld(new ScreenPoint(pos.X, pos.Y));
             var crossing = pos.X < start.X; // right-to-left
-            var ids = SelectionSet.WindowSelect(state, Bounds2.FromPoints(a, b), crossing, _document.Tolerance);
+            var ids = WithGroups(state, SelectionSet.WindowSelect(state, Bounds2.FromPoints(a, b), crossing, _document.Tolerance));
             if (shift)
             {
                 Selection.Remove(ids);
@@ -251,11 +257,11 @@ public partial class MainWindow : IViewController
             {
                 if (shift)
                 {
-                    Selection.Remove([hit.Id]);
+                    Selection.Remove(WithGroups(state, [hit.Id]));
                 }
                 else
                 {
-                    Selection.Add([hit.Id]);
+                    Selection.Add(WithGroups(state, [hit.Id]));
                 }
             }
             else if (!shift)

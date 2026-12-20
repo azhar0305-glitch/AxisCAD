@@ -5,8 +5,9 @@ namespace AxisCAD.Desktop.Tests;
 /// <summary>The toolbar (D-039) names only commands that exist, and every entry has an icon that parses.</summary>
 public sealed class RibbonLayoutTests
 {
-    /// <summary>Commands the window registers itself (MainWindow.RegisterShellCommands, interchange and layout commands).</summary>
-    private static readonly HashSet<string> WindowCommands = ["NEW", "OPEN", "SAVE", "SAVEAS", "CLOSE", "PROPERTIES", "INSERTFILE", "BCLOSE", "IMPORT", "PDFIMPORT", "EXPORT", "PLOT", "PAGESETUP", "PUBLISH", "XATTACH", "IMAGEATTACH"];
+    /// <summary>Commands the window registers itself (MainWindow.RegisterShellCommands, interchange, layout and dialog commands).</summary>
+    private static readonly HashSet<string> WindowCommands = ["NEW", "OPEN", "SAVE", "SAVEAS", "CLOSE", "PROPERTIES", "INSERTFILE", "BCLOSE", "IMPORT", "PDFIMPORT", "EXPORT", "PLOT", "PAGESETUP", "PUBLISH", "XATTACH", "IMAGEATTACH",
+        "DIMSTYLE", "STYLE", "MLEADERSTYLE", "UNITS", "DSETTINGS", "OPTIONS", "RECOVER"];
 
     private static readonly HashSet<string> Actions = [RibbonLayout.ZoomExtentsAction, RibbonLayout.RecentAction, RibbonLayout.InspectorAction, RibbonLayout.SymbolsAction, RibbonLayout.ConstraintsAction];
 

@@ -93,7 +93,7 @@ public class LeaderCommandTests
     {
         var (e, doc) = Create();
         Type(e, "MLD", "0,0", "20,10", "N1");
-        Type(e, "MLS", "K", "D", "T", "4", "D", "0");
+        Type(e, "-MLS", "K", "D", "T", "4", "D", "0");
         e.Enter();
         var standard = doc.State.CurrentLeaderStyle;
         Assert.Equal(LeaderArrow.Dot, standard.Arrow);
@@ -101,16 +101,16 @@ public class LeaderCommandTests
         Assert.Equal(0, standard.LandingLength, Eps);
         Assert.Equal(standard, Single(doc).Style); // existing leader follows
 
-        Type(e, "MLS", "N", "Detail", "A", "5");
+        Type(e, "-MLS", "N", "Detail", "A", "5");
         e.Enter();
         Assert.Equal("Detail", doc.State.CurrentLeaderStyle.Name);
         Assert.Equal(5, doc.State.CurrentLeaderStyle.ArrowSize, Eps);
         Assert.Equal("Standard", Single(doc).Style.Name);
 
-        Type(e, "MLS", "R", "Other");
+        Type(e, "-MLS", "R", "Other");
         Assert.Equal("Other", doc.State.CurrentLeaderStyle.Name);
         e.Enter();
-        Type(e, "MLS", "C", "standard", "R", "X");
+        Type(e, "-MLS", "C", "standard", "R", "X");
         Assert.Equal("Standard", doc.State.CurrentLeaderStyle.Name); // Standard cannot be renamed
     }
 

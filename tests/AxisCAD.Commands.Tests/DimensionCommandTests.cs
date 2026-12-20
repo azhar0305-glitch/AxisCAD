@@ -131,15 +131,15 @@ public class DimensionCommandTests
     {
         var (e, doc) = Create();
         Type(e, "DLI", "0,0", "6,0", "3,-1");
-        Type(e, "D", "P", "3", "T", "0.5", "K", "T", "");
+        Type(e, "-D", "P", "3", "T", "0.5", "K", "T", "");
         var d = Single(doc);
         Assert.Equal("6.000", d.DisplayText);
         Assert.Equal(0.5, d.Style.TextHeight, Eps);
         Assert.Equal(ArrowKind.Tick, d.Style.Arrow);
-        Type(e, "D", "P", "9");
+        Type(e, "-D", "P", "9");
         Assert.Equal(CommandMessageKind.Error, e.History[^1].Kind);
         e.Cancel();
-        Type(e, "D", "N", "Site", "S", "2", "");
+        Type(e, "-D", "N", "Site", "S", "2", "");
         Assert.Equal("Site", doc.State.CurrentDimStyle.Name);
         Assert.Equal(1, Single(doc).Style.Scale, Eps); // the existing dimension keeps Standard
     }

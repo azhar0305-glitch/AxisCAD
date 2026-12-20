@@ -47,12 +47,12 @@ public class UnitChangeTests
     {
         var doc = new CadDocument(LengthUnit.Millimeter);
         var e = new CommandEngine(doc, CommandCatalog.CreateDefault());
-        e.SubmitText("UNITS");
+        e.SubmitText("-UNITS");
         e.SubmitText("FT");
         Assert.Equal(LengthUnit.Foot, doc.State.Units);
         Assert.True(e.IsIdle);
 
-        foreach (var t in new[] { "LINE", "0,0", "@12',0", "", "UNITS", "IN" })
+        foreach (var t in new[] { "LINE", "0,0", "@12',0", "", "-UNITS", "IN" })
         {
             e.SubmitText(t);
         }

@@ -31,6 +31,28 @@ public static class UnitChange
         }
 
         using var tx = document.BeginTransaction(rescale ? "Change units (rescale)" : "Change units (reinterpret)");
+        Apply(tx, newUnits, rescale);
+        tx.Commit();
+    }
+
+    /// <summary>
+    /// The same change inside a transaction the caller owns (the units dialog also sets the display precision in the
+    /// same undo step, D-061). Does nothing when the units are unchanged.
+    /// </summary>
+    public static void Apply(Transaction tx, LengthUnit newUnits, bool rescale)
+    {
+        ArgumentNullException.ThrowIfNull(tx);
+        var from = tx.Working.Units;
+        if (from == newUnits)
+        {
+            return;
+        }
+
+        if (rescale && !CanRescale(from, newUnits))
+        {
+            throw new TransactionException("Unitless drawings have no physical size; choose 'reinterpret' instead.");
+        }
+
         if (rescale)
         {
             var factor = UnitConversion.Convert(1, from, newUnits);
@@ -59,8 +81,6 @@ public static class UnitChange
         {
             tx.Update(s => Restyle(s with { Units = newUnits }, from, 1));
         }
-
-        tx.Commit();
     }
 
     /// <summary>Block references keep their scale factor; their definitions are rescaled instead (below).</summary>

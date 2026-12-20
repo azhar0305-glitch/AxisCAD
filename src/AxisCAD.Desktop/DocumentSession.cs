@@ -38,6 +38,9 @@ internal sealed class DocumentSession
 
     public bool ViewInitialized { get; set; }
 
+    /// <summary>The area an empty drawing first shows: the sheet chosen in NEW (D-062), or null for the default.</summary>
+    public Geometry.Bounds2? HomeArea { get; set; }
+
     /// <summary>The space <see cref="View"/> shows (null = model space).</summary>
     public LayoutId? ViewSpace { get; set; }
 

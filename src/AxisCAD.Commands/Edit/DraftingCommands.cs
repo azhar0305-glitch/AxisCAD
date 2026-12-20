@@ -27,7 +27,7 @@ public sealed class OsnapCommand : CadCommand
         (new("NONE", "None"), ObjectSnapModes.None),
     ];
 
-    public override string Name => "OSNAP";
+    public override string Name => "-OSNAP";
 
     public override Prompt Prompt => new($"Snap modes on: {Describe(Context.Drafting.Modes)}. Toggle a mode, Enter to finish",
         PromptInput.Enter, Choices.Select(c => c.Option).ToList());

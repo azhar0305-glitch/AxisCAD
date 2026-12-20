@@ -52,7 +52,7 @@ public partial class MainWindow : IBlockEditorHost
 
         var state = BlockEditor.Open(parent.Document.State, definition);
         var document = new CadDocument(Guid.NewGuid(), state, parent.Document.Tolerance);
-        var engine = new CommandEngine(document, _registry, new SelectionSet(), this) { Drafting = _drafting };
+        var engine = new CommandEngine(document, _registry, new SelectionSet(), this) { Drafting = _drafting, Clipboard = _clipboard, FileWriter = this };
         var session = new DocumentSession(document, engine, null, _nextDrawingNumber++)
         {
             EditingBlock = new BlockEditing(parent, block) { Baseline = state },

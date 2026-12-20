@@ -14,10 +14,13 @@ public enum DocumentChangeKind
     SpaceChanged,
 }
 
-public sealed class DocumentChangedEventArgs(DocumentChangeKind kind, string description) : EventArgs
+public sealed class DocumentChangedEventArgs(DocumentChangeKind kind, string description, IReadOnlyCollection<EntityId>? added = null) : EventArgs
 {
     public DocumentChangeKind Kind { get; } = kind;
     public string Description { get; } = description;
+
+    /// <summary>For a commit: the objects the transaction added that are still there (D-062). Empty otherwise.</summary>
+    public IReadOnlyCollection<EntityId> Added { get; } = added ?? [];
 }
 
 /// <summary>Raised when a transaction cannot be committed; the document is unchanged.</summary>
@@ -212,7 +215,7 @@ public sealed class CadDocument
         State = after;
         Revision = entry.AfterRevision;
         _open = null;
-        Changed?.Invoke(this, new DocumentChangedEventArgs(DocumentChangeKind.Commit, tx.Description));
+        Changed?.Invoke(this, new DocumentChangedEventArgs(DocumentChangeKind.Commit, tx.Description, [.. tx.Added.Where(after.Entities.ContainsKey)]));
     }
 
     private long NextRevision() => Interlocked.Increment(ref _revisionCounter);

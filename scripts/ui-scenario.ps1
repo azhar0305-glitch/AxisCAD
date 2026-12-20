@@ -232,8 +232,8 @@ function Start-App {
 try {
     Start-App
 
-    Step 'UNITS -> FT on the empty drawing'
-    Type-Command 'UNITS'; Type-Command 'FT'
+    Step '-UNITS -> FT on the empty drawing (UNITS opens the dialog)'
+    Type-Command '-UNITS'; Type-Command 'FT'
     Check ((Prop 'Units') -eq 'ft') "inspector shows units ft (got '$(Prop 'Units')')"
 
     Step "RECTANG 0,0 then @12',14' (12 ft x 14 ft room)"

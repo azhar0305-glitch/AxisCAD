@@ -44,6 +44,12 @@ public sealed record UserPreferences
     /// <summary>Show the X/Y axis icon in model space (D-060).</summary>
     public bool ShowAxisIcon { get; init; } = true;
 
+    /// <summary>Zoom out when a command adds objects outside the view (D-062).</summary>
+    public bool ZoomToNewObjects { get; init; } = true;
+
+    /// <summary>Picking an object in a group picks the whole group (D-066).</summary>
+    public bool SelectGroups { get; init; } = true;
+
     public const int MinCrosshairSizePercent = 1;
     public const int MaxCrosshairSizePercent = 100;
 
@@ -185,6 +191,8 @@ public static class PreferencesStore
             w.WriteBoolean("ribbonCollapsed", p.RibbonCollapsed);
             w.WriteNumber("crosshairSizePercent", p.CrosshairSizePercent);
             w.WriteBoolean("showAxisIcon", p.ShowAxisIcon);
+            w.WriteBoolean("zoomToNewObjects", p.ZoomToNewObjects);
+            w.WriteBoolean("selectGroups", p.SelectGroups);
             if (p.CrosshairColor is { } crosshairColor)
             {
                 w.WriteString("crosshairColor", crosshairColor);
@@ -253,6 +261,8 @@ public static class PreferencesStore
                 && crosshairSize == Math.Floor(crosshairSize) ? (int)crosshairSize : d.CrosshairSizePercent,
             CrosshairColor = crosshairColor,
             ShowAxisIcon = Bool(root, "showAxisIcon", d.ShowAxisIcon),
+            ZoomToNewObjects = Bool(root, "zoomToNewObjects", d.ZoomToNewObjects),
+            SelectGroups = Bool(root, "selectGroups", d.SelectGroups),
             SnapModes = modes,
             AutosaveMinutes = autosave is >= 0 and <= 24 * 60 ? autosave : d.AutosaveMinutes,
             RecentFiles = recent,

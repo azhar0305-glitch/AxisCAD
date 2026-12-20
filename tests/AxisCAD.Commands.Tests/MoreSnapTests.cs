@@ -190,7 +190,7 @@ public class MoreSnapTests
         var doc = new CadDocument(LengthUnit.Millimeter);
         var e = new CommandEngine(doc, CommandCatalog.CreateDefault());
         e.Context.Drafting.Modes = ObjectSnapModes.None;
-        e.SubmitText("OSNAP");
+        e.SubmitText("-OSNAP");
         foreach (var k in new[] { "INS", "GCE", "APP", "EXT", "PAR" })
         {
             e.SubmitText(k);

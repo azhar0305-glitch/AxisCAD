@@ -29,9 +29,9 @@ public class AnnotationScaleTests
         Assert.Equal(50, doc.State.AnnotationScale);
 
         // Make the three current styles annotative; the text style gets a fixed paper height of 2.5 mm.
-        Type(e, "STYLE", "H", "2.5", "AN", "");
-        Type(e, "DIMSTYLE", "AN", "");
-        Type(e, "MLEADERSTYLE", "AN", "");
+        Type(e, "-STYLE", "H", "2.5", "AN", "");
+        Type(e, "-DIMSTYLE", "AN", "");
+        Type(e, "-MLEADERSTYLE", "AN", "");
         Assert.True(doc.State.CurrentTextStyle.Annotative && doc.State.CurrentDimStyle.Annotative && doc.State.CurrentLeaderStyle.Annotative);
 
         Type(e, "TEXT", "0,0", "", "LIVING", "");
@@ -74,9 +74,9 @@ public class AnnotationScaleTests
         var id = doc.State.Entities.Keys.Single();
         Assert.Equal(1, ((DimensionEntity)doc.State.Entities[id]).SizeFactor); // not annotative yet
 
-        Type(e, "DIMSTYLE", "AN", "");
+        Type(e, "-DIMSTYLE", "AN", "");
         Assert.Equal(20, ((DimensionEntity)doc.State.Entities[id]).SizeFactor);
-        Type(e, "DIMSTYLE", "AN", "");
+        Type(e, "-DIMSTYLE", "AN", "");
         Assert.Equal(1, ((DimensionEntity)doc.State.Entities[id]).SizeFactor);
     }
 
@@ -113,14 +113,14 @@ public class AnnotationScaleTests
         Assert.Equal(25, doc.State.AnnotationScale);
         Assert.False(PropertyEditor.Apply(doc, [], "annoscale", "-3").Success);
 
-        Type(e, "STYLE", "H", "2", "AN", "");
+        Type(e, "-STYLE", "H", "2", "AN", "");
         Type(e, "TEXT", "0,0", "", "A", "");
         var id = doc.State.Entities.Keys.Single();
         Assert.Contains(PropertyEditor.Describe(doc.State, [id]), r => r.Label == "Annotative" && r.Value.Contains("1:25", StringComparison.Ordinal));
         Assert.Equal(50, ((TextEntity)doc.State.Entities[id]).Height, 9); // 2 mm on paper at 1:25
 
         // A text style that is not annotative keeps its fixed height as typed.
-        Type(e, "STYLE", "AN", "");
+        Type(e, "-STYLE", "AN", "");
         Type(e, "TEXT", "0,100", "", "B", "");
         Assert.Contains(doc.State.Entities.Values.OfType<TextEntity>(), t => t.Content == "B" && t.Height == 2);
     }

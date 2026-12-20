@@ -4,8 +4,9 @@ using AxisCAD.Geometry;
 namespace AxisCAD.Commands.Draw;
 
 /// <summary>
-/// Shared staging for LINE and PLINE: points accumulate privately; Enter or Close commits once;
-/// Esc discards all staged points (docs/COMMANDS.md "Line chain is atomic").
+/// Shared staging for LINE and PLINE: points accumulate privately; Enter, Close or Esc commits once, as one undo
+/// step. Esc keeps the segments already drawn and drops only the rubber-band segment to the pointer (D-062); with
+/// fewer than two points nothing is created.
 /// </summary>
 public abstract class VertexChainCommand : CadCommand
 {
@@ -94,7 +95,16 @@ public abstract class VertexChainCommand : CadCommand
         Finish();
     }
 
-    public override void OnCancel() => Points.Clear();
+    public override void OnCancel()
+    {
+        if (Points.Count >= 2 && CommitChain(closed: false))
+        {
+            var segments = Points.Count - 1;
+            Context.Info(segments == 1 ? "Kept the segment drawn." : $"Kept the {segments} segments drawn.");
+        }
+
+        Points.Clear();
+    }
 
     public override string? DescribeCursor(Point2 cursor)
     {

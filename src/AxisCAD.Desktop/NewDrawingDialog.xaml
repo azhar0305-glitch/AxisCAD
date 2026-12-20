@@ -5,17 +5,46 @@
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
         Background="{DynamicResource PanelBrush}" Foreground="{DynamicResource TextBrush}"
         FontFamily="Segoe UI" FontSize="12.5">
-  <StackPanel Margin="18" MinWidth="300">
-    <TextBlock Text="Drawing units" FontWeight="SemiBold" Margin="0,0,0,6" />
-    <TextBlock Text="The model is drawn 1:1 in these units." Foreground="{DynamicResource MutedBrush}" Margin="0,0,0,8" TextWrapping="Wrap" />
-    <ComboBox x:Name="UnitsBox" AutomationProperties.Name="Drawing units" SelectedIndex="0">
-      <ComboBoxItem Content="Millimetres (metric template)" Tag="Millimeter" />
-      <ComboBoxItem Content="Inches (imperial template)" Tag="Inch" />
-      <ComboBoxItem Content="Feet" Tag="Foot" />
-      <ComboBoxItem Content="Centimetres" Tag="Centimeter" />
-      <ComboBoxItem Content="Metres" Tag="Meter" />
-      <ComboBoxItem Content="Unitless" Tag="Unitless" />
-    </ComboBox>
+  <StackPanel Margin="18" Width="420">
+    <TextBlock Text="Drawing setup" FontWeight="SemiBold" Margin="0,0,0,6" />
+    <TextBlock Text="Draw everything at full size (1:1) in these units. The print scale sizes text, dimensions and leaders so they read well on paper, and the first view shows the area the sheet covers."
+               Foreground="{DynamicResource MutedBrush}" Margin="0,0,0,12" TextWrapping="Wrap" />
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <Label Content="_Units" Target="{Binding ElementName=UnitsBox}" Foreground="{DynamicResource TextBrush}" Padding="0,4,12,4" VerticalAlignment="Center" />
+      <ComboBox x:Name="UnitsBox" Grid.Column="1" Margin="0,3" AutomationProperties.Name="Units" SelectionChanged="OnUnitsChanged">
+        <ComboBoxItem Content="Millimetres" Tag="Millimeter" />
+        <ComboBoxItem Content="Centimetres" Tag="Centimeter" />
+        <ComboBoxItem Content="Metres" Tag="Meter" />
+        <ComboBoxItem Content="Inches" Tag="Inch" />
+        <ComboBoxItem Content="Feet" Tag="Foot" />
+        <ComboBoxItem Content="Unitless" Tag="Unitless" />
+      </ComboBox>
+      <Label Grid.Row="1" Content="_Print scale" Target="{Binding ElementName=ScaleBox}" Foreground="{DynamicResource TextBrush}" Padding="0,4,12,4" VerticalAlignment="Center" />
+      <ComboBox x:Name="ScaleBox" Grid.Row="1" Grid.Column="1" Margin="0,3" IsEditable="True" AutomationProperties.Name="Print scale"
+                AutomationProperties.HelpText="Pick or type the scale you will print at, such as 1:50 or 1/4&quot;=1'-0&quot;. 1:1 prints at full size."
+                ToolTip="Pick or type the scale you will print at, such as 1:50 or 1/4&quot;=1'-0&quot;."
+                SelectionChanged="OnChoiceChanged" LostKeyboardFocus="OnScaleTyped" />
+      <Label Grid.Row="2" Content="P_aper" Target="{Binding ElementName=PaperBox}" Foreground="{DynamicResource TextBrush}" Padding="0,4,12,4" VerticalAlignment="Center" />
+      <ComboBox x:Name="PaperBox" Grid.Row="2" Grid.Column="1" Margin="0,3" AutomationProperties.Name="Paper" SelectionChanged="OnChoiceChanged" />
+      <Label Grid.Row="3" Content="_Orientation" Target="{Binding ElementName=OrientationBox}" Foreground="{DynamicResource TextBrush}" Padding="0,4,12,4" VerticalAlignment="Center" />
+      <ComboBox x:Name="OrientationBox" Grid.Row="3" Grid.Column="1" Margin="0,3" AutomationProperties.Name="Orientation" SelectionChanged="OnChoiceChanged">
+        <ComboBoxItem Content="Landscape" Tag="Landscape" IsSelected="True" />
+        <ComboBoxItem Content="Portrait" Tag="Portrait" />
+      </ComboBox>
+    </Grid>
+    <TextBlock x:Name="SummaryText" Margin="0,12,0,0" TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}" />
+    <TextBlock x:Name="ErrorText" Margin="0,8,0,0" TextWrapping="Wrap" Foreground="{DynamicResource ErrorBrush}" Visibility="Collapsed"
+               AutomationProperties.LiveSetting="Assertive" />
     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
       <Button Content="Create" IsDefault="True" MinWidth="80" Margin="0,0,8,0" Click="OnCreate" />
       <Button Content="Cancel" IsCancel="True" MinWidth="80" />

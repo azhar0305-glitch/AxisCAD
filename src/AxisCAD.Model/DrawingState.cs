@@ -71,6 +71,9 @@ public sealed record DrawingState
     /// <summary>The most constraints a drawing may hold.</summary>
     public const int MaxConstraints = 20_000;
 
+    /// <summary>Named groups of objects picked together (D-066); members always exist (commits prune them).</summary>
+    public ImmutableList<Group> Groups { get; init; } = [];
+
     /// <summary>Block definitions (BLK-01). Inserts embed the record with the same id (D-023).</summary>
     public ImmutableList<BlockDefinition> Blocks { get; init; } = [];
 
@@ -291,6 +294,11 @@ public sealed record DrawingState
         if (ValidateConstraints() is { } constraintError)
         {
             return constraintError;
+        }
+
+        if (Grouping.Validate(this) is { } groupError)
+        {
+            return groupError;
         }
 
         // Block contents change only through table edits, which validate the whole drawing.
@@ -521,7 +529,7 @@ public sealed record DrawingState
     }
 
     /// <summary>Value comparison of everything persisted (for tests and exact snapshot checks).</summary>
-    private string? ValidateConstraints()
+    internal string? ValidateConstraints()
     {
         if (Constraints.IsEmpty)
         {
@@ -590,6 +598,7 @@ public sealed record DrawingState
         && LeaderStyles.SequenceEqual(other.LeaderStyles)
         && Blocks.SequenceEqual(other.Blocks)
         && Constraints.SequenceEqual(other.Constraints)
+        && Groups.SequenceEqual(other.Groups)
         && Layers.SequenceEqual(other.Layers)
         && DrawOrder.SequenceEqual(other.DrawOrder)
         && ActiveLayoutId == other.ActiveLayoutId

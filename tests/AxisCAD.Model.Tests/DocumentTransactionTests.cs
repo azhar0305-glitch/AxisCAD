@@ -26,6 +26,27 @@ public class DocumentTransactionTests
     }
 
     [Fact]
+    public void Commit_event_lists_the_objects_added_and_still_present()
+    {
+        var doc = new CadDocument(LengthUnit.Millimeter);
+        DocumentChangedEventArgs? seen = null;
+        doc.Changed += (_, e) => seen = e;
+        var kept = Line(0, 0, 10, 0);
+        var dropped = Line(0, 0, 0, 10);
+        using (var tx = doc.BeginTransaction("Lines"))
+        {
+            tx.Add(kept);
+            tx.Add(dropped);
+            tx.Remove(dropped.Id);
+            tx.Commit();
+        }
+
+        Assert.Equal([kept.Id], seen!.Added);
+        doc.Undo();
+        Assert.Empty(seen.Added); // undo and redo add nothing new
+    }
+
+    [Fact]
     public void Dispose_without_commit_rolls_back()
     {
         var doc = new CadDocument(LengthUnit.Millimeter);

@@ -301,7 +301,7 @@ public sealed class LeaderStyleCommand : CadCommand
 
     private Step _step;
 
-    public override string Name => "MLEADERSTYLE";
+    public override string Name => "-MLEADERSTYLE";
 
     public override Prompt Prompt
     {

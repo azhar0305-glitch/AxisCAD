@@ -146,7 +146,7 @@ public sealed class IncomingBlock
 
     private static bool Usable(Entity e) => e is not InsertEntity { Block.Entities.IsEmpty: true };
 
-    private static DrawingState InUnits(DrawingState source, LengthUnit units)
+    internal static DrawingState InUnits(DrawingState source, LengthUnit units)
     {
         if (source.Units == units)
         {

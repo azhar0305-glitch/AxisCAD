@@ -12,6 +12,11 @@ internal sealed class DimensionGraphics
     private readonly List<Curve2> _curves = [];
     private readonly List<Loop2> _fills = [];
     private readonly List<Point2[]> _textFrames = [];
+    private readonly HashSet<Point2[]> _glyphs = new(ReferenceEqualityComparer.Instance);
+    private (Point2 Start, Point2 End)[] _breakable = [];
+
+    /// <summary>The straight extension and dimension lines before breaks are applied (text strokes excluded).</summary>
+    public IReadOnlyList<(Point2 Start, Point2 End)> BreakableLines => _breakable;
 
     public Bounds2 Bounds { get; private set; } = Bounds2.Empty;
 
@@ -41,8 +46,68 @@ internal sealed class DimensionGraphics
                 break;
         }
 
+        g._breakable = [.. g._strokes.Where(st => st.Length == 2 && !g._glyphs.Contains(st)).Select(st => (st[0], st[1]))];
+        if (d.Breaks is { } breaks)
+        {
+            g.ApplyBreaks(breaks.Points, k.Arrow > 0 ? k.Arrow : k.Text);
+        }
+
         g.ComputeBounds();
         return g;
+    }
+
+    /// <summary>Cuts a gap <paramref name="gap"/> wide, centred on each break point, out of the straight lines it lies on.</summary>
+    private void ApplyBreaks(IReadOnlyList<Point2> points, double gap)
+    {
+        if (!(gap > 0))
+        {
+            return;
+        }
+
+        var result = new List<Point2[]>(_strokes.Count);
+        foreach (var stroke in _strokes)
+        {
+            if (stroke.Length != 2 || _glyphs.Contains(stroke))
+            {
+                result.Add(stroke);
+                continue;
+            }
+
+            var (a, b) = (stroke[0], stroke[1]);
+            var length = a.DistanceTo(b);
+            var tolerance = 1e-6 * Math.Max(1, length);
+            var cuts = points
+                .Where(p => length > 0 && Intersections.DistanceToSegment(p, a, b) <= tolerance)
+                .Select(p => (b - a).Dot(p - a) / length)
+                .Select(t => (From: Math.Max(0, t - (gap / 2)), To: Math.Min(length, t + (gap / 2))))
+                .OrderBy(c => c.From)
+                .ToList();
+            if (cuts.Count == 0)
+            {
+                result.Add(stroke);
+                continue;
+            }
+
+            var u = (b - a) / length;
+            var at = 0.0;
+            foreach (var (from, to) in cuts)
+            {
+                if (from > at + 1e-12)
+                {
+                    result.Add([a + (u * at), a + (u * from)]);
+                }
+
+                at = Math.Max(at, to);
+            }
+
+            if (length > at + 1e-12)
+            {
+                result.Add([a + (u * at), b]);
+            }
+        }
+
+        _strokes.Clear();
+        _strokes.AddRange(result);
     }
 
     public IEnumerable<DisplayPart> Parts(CadColor color, LayerId layer)
@@ -207,7 +272,9 @@ internal sealed class DimensionGraphics
         Point2 W(Point2 local) => anchor + (d * local.X) + (n * local.Y);
         foreach (var stroke in layout.Strokes)
         {
-            _strokes.Add([.. stroke.Select(W)]);
+            Point2[] glyph = [.. stroke.Select(W)];
+            _glyphs.Add(glyph);
+            _strokes.Add(glyph);
         }
 
         var box = layout.Box;

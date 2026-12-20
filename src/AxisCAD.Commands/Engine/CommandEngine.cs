@@ -36,6 +36,18 @@ public sealed class CommandEngine
     public CommandRegistry Registry { get; }
     public SelectionSet Selection { get; }
     public IViewController? View { get; set; }
+
+    /// <summary>Where COPYCLIP, CUTCLIP and PASTECLIP keep objects (D-063); null when there is none.</summary>
+    public Edit.IObjectClipboard? Clipboard { get; init; }
+
+    /// <summary>Where WBLOCK writes a new drawing file (D-064); null when files cannot be written.</summary>
+    public Blocks.IDrawingFileWriter? FileWriter { get; init; }
+
+    /// <summary>What the last ERASE removed in this drawing, for OOPS (D-064).</summary>
+    public Edit.ErasedObjects? LastErased { get; set; }
+
+    /// <summary>What the last LAYISO changed in this drawing, for LAYUNISO (D-064).</summary>
+    public Edit.LayerIsolation? LayerIsolation { get; set; }
     public CommandContext Context { get; }
 
     /// <summary>Drafting aids (OSNAP, ORTHO, polar, grid snap); may be shared by the session across documents.</summary>

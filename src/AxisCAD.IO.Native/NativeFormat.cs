@@ -27,6 +27,9 @@ public sealed class NativeFormatException : Exception
 /// <summary>A successfully read drawing.</summary>
 public sealed record NativeDrawing(Guid DocumentId, DrawingState State);
 
+/// <summary>A drawing read by RECOVER (D-065), with each part that was skipped or repaired.</summary>
+public sealed record RecoveredDrawing(NativeDrawing Drawing, IReadOnlyList<string> Problems);
+
 /// <summary>
 /// Versioned JSON native format (.axcad), docs/DXF_AND_PRINTING.md "Native drawing contract".
 /// Explicit reader/writer: no type names in the file, no reflection-based polymorphism, finite numbers only,
@@ -35,7 +38,7 @@ public sealed record NativeDrawing(Guid DocumentId, DrawingState State);
 public static class NativeFormat
 {
     public const string FormatId = "AxisCAD";
-    public const int CurrentSchemaVersion = 13; // 2: styles, text, dimensions, hatch; 3: blocks; 4: layouts and viewports; 5: linetype scale, construction lines; 6: display precision; 7: leaders and leader styles; 8: arc length and ordinate dimensions; 9: splines and wipeouts; 10: block attributes and tables; 11: transparency and annotation scale; 12: regions, gradients, images and external references; 13: parametric constraints
+    public const int CurrentSchemaVersion = 14; // 14: object groups and dimension breaks; 2: styles, text, dimensions, hatch; 3: blocks; 4: layouts and viewports; 5: linetype scale, construction lines; 6: display precision; 7: leaders and leader styles; 8: arc length and ordinate dimensions; 9: splines and wipeouts; 10: block attributes and tables; 11: transparency and annotation scale; 12: regions, gradients, images and external references; 13: parametric constraints
 
     /// <summary>
     /// The version written for a drawing that uses no leader features: such files stay readable by releases that
@@ -64,6 +67,9 @@ public static class NativeFormat
     /// <summary>The version that added parametric constraints (D-054).</summary>
     public const int ConstraintSchemaVersion = 13;
 
+    /// <summary>The version that added object groups (D-066) and dimension breaks (D-067).</summary>
+    public const int GroupSchemaVersion = 14;
+
     /// <summary>
     /// The schema version <see cref="Serialize"/> writes for <paramref name="state"/>: the oldest version that can
     /// hold everything the drawing uses, so drawings without newer features stay readable by older releases.
@@ -71,6 +77,11 @@ public static class NativeFormat
     public static int SchemaVersionFor(DrawingState state)
     {
         ArgumentNullException.ThrowIfNull(state);
+        if (!state.Groups.IsEmpty || state.Entities.Values.Concat(state.Blocks.SelectMany(b => b.Entities)).Any(e => e is DimensionEntity { Breaks: not null }))
+        {
+            return GroupSchemaVersion;
+        }
+
         if (!state.Constraints.IsEmpty)
         {
             return ConstraintSchemaVersion;
@@ -127,6 +138,30 @@ public static class NativeFormat
 
     public static NativeDrawing Load(string path)
     {
+        using var stream = OpenForReading(path);
+        return Read(stream);
+    }
+
+    /// <summary>
+    /// RECOVER (D-065): reads a damaged drawing, skipping the parts that cannot be read and repairing references, so
+    /// what is left can be opened and saved. Throws only when the file is not an AxisCAD drawing at all, is newer than
+    /// this version, is not valid JSON, or is still invalid after repair.
+    /// </summary>
+    public static RecoveredDrawing Recover(string path)
+    {
+        using var stream = OpenForReading(path);
+        return Recover(stream);
+    }
+
+    public static RecoveredDrawing Recover(Stream stream)
+    {
+        var problems = new List<string>();
+        var drawing = ReadCore(stream, problems);
+        return new RecoveredDrawing(drawing, problems);
+    }
+
+    private static FileStream OpenForReading(string path)
+    {
         var info = new FileInfo(path);
         if (!info.Exists)
         {
@@ -138,8 +173,7 @@ public static class NativeFormat
             throw new NativeFormatException($"The file is larger than the {MaxFileBytes / (1024 * 1024)} MB limit.");
         }
 
-        using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
-        return Read(stream);
+        return new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
     }
 
     public static byte[] Serialize(Guid documentId, DrawingState state)
@@ -260,13 +294,38 @@ public static class NativeFormat
 
                 w.WriteEndArray();
             }
+
+            if (!state.Groups.IsEmpty)
+            {
+                w.WriteStartArray("groups");
+                foreach (var g in state.Groups)
+                {
+                    w.WriteStartObject();
+                    w.WriteString("id", g.Id.ToString());
+                    w.WriteString("name", g.Name);
+                    w.WriteStartArray("members");
+                    foreach (var id in g.Members)
+                    {
+                        w.WriteStringValue(id.ToString());
+                    }
+
+                    w.WriteEndArray();
+                    w.WriteEndObject();
+                }
+
+                w.WriteEndArray();
+            }
+
             w.WriteEndObject();
         }
 
         return ms.ToArray();
     }
 
-    public static NativeDrawing Read(Stream stream)
+    public static NativeDrawing Read(Stream stream) => ReadCore(stream, null);
+
+    /// <summary>Reads a drawing; with <paramref name="problems"/> (RECOVER) damaged parts are skipped and listed there.</summary>
+    private static NativeDrawing ReadCore(Stream stream, List<string>? problems)
     {
         ArgumentNullException.ThrowIfNull(stream);
         JsonDocument doc;
@@ -299,33 +358,41 @@ public static class NativeFormat
                 throw new NativeFormatException($"Unsupported format version {version}.");
             }
 
-            var documentId = GetGuid(root, "documentId");
-            var units = ParseUnit(GetString(root, "units")!);
-            var settings = GetObject(root, "settings");
-            var currentLayer = new LayerId(GetGuid(settings, "currentLayer"));
-            var snap = GetDouble(settings, "snapSpacing");
-            var linetypeScale = version >= 5 ? GetDouble(settings, "linetypeScale") : 1.0; // schema 5 adds the linetype scale
-            var precision = version >= 6 ? ReadPrecision(settings) : DisplayPrecision.Default; // schema 6 adds display precision
+            var documentId = Salvage(problems, () => GetGuid(root, "documentId"), Guid.NewGuid(), "Document identifier");
+            var units = Salvage(problems, () => ParseUnit(GetString(root, "units")!), LengthUnit.Millimeter, "Units (millimetres assumed)");
+            var settings = ObjectOr(root, "settings", problems);
+            var currentLayer = Salvage(problems, () => new LayerId(GetGuid(settings, "currentLayer")), LayerId.Zero, "Current layer");
+            var snap = Salvage(problems, () => GetDouble(settings, "snapSpacing"), 10.0, "Snap spacing");
+            var linetypeScale = version >= 5 ? Salvage(problems, () => GetDouble(settings, "linetypeScale"), 1.0, "Linetype scale") : 1.0; // schema 5 adds the linetype scale
+            var precision = version >= 6 ? Salvage(problems, () => ReadPrecision(settings), DisplayPrecision.Default, "Display precision") : DisplayPrecision.Default; // schema 6 adds display precision
             var annotationScale = version >= TransparencySchemaVersion && settings.TryGetProperty("annotationScale", out _)
-                ? GetDouble(settings, "annotationScale") : 1.0; // schema 11 adds the annotation scale
+                ? Salvage(problems, () => GetDouble(settings, "annotationScale"), 1.0, "Annotation scale") : 1.0; // schema 11 adds the annotation scale
 
-            var layers = GetArray(root, "layers").EnumerateArray().Select(l => ReadLayer(l, version)).ToImmutableList();
+            var layers = ReadEach(ArrayOr(root, "layers", problems), l => ReadLayer(l, version), problems, "layer");
 
             // Schema 1 has no style tables: the defaults apply (migration).
             var textStyles = version >= 2
-                ? GetArray(root, "textStyles").EnumerateArray().Select(ReadTextStyle).ToImmutableList()
+                ? ReadEach(ArrayOr(root, "textStyles", problems), ReadTextStyle, problems, "text style")
                 : [TextStyle.CreateStandard()];
-            var currentTextStyle = version >= 2 ? new TextStyleId(GetGuid(settings, "currentTextStyle")) : TextStyleId.Standard;
+            var currentTextStyle = version >= 2 ? Salvage(problems, () => new TextStyleId(GetGuid(settings, "currentTextStyle")), TextStyleId.Standard, "Current text style") : TextStyleId.Standard;
             var dimStyles = version >= 2
-                ? GetArray(root, "dimStyles").EnumerateArray().Select(ReadDimStyle).ToImmutableList()
+                ? ReadEach(ArrayOr(root, "dimStyles", problems), ReadDimStyle, problems, "dimension style")
                 : [DimStyle.CreateStandard(units)];
-            var currentDimStyle = version >= 2 ? new DimStyleId(GetGuid(settings, "currentDimStyle")) : DimStyleId.Standard;
+            var currentDimStyle = version >= 2 ? Salvage(problems, () => new DimStyleId(GetGuid(settings, "currentDimStyle")), DimStyleId.Standard, "Current dimension style") : DimStyleId.Standard;
 
             // Schema 7 adds leader styles; older files get the default Standard style.
             var leaderStyles = version >= 7
-                ? GetArray(root, "leaderStyles").EnumerateArray().Select(ReadLeaderStyle).ToImmutableList()
+                ? ReadEach(ArrayOr(root, "leaderStyles", problems), ReadLeaderStyle, problems, "leader style")
                 : [LeaderStyle.CreateStandard(units)];
-            var currentLeaderStyle = version >= 7 ? new LeaderStyleId(GetGuid(settings, "currentLeaderStyle")) : LeaderStyleId.Standard;
+            var currentLeaderStyle = version >= 7 ? Salvage(problems, () => new LeaderStyleId(GetGuid(settings, "currentLeaderStyle")), LeaderStyleId.Standard, "Current leader style") : LeaderStyleId.Standard;
+            if (problems is not null)
+            {
+                // Objects that use a missing Standard style are kept: the repair adds the style back.
+                textStyles = textStyles.Any(t => t.Id == TextStyleId.Standard) ? textStyles : textStyles.Insert(0, TextStyle.CreateStandard());
+                dimStyles = dimStyles.Any(d => d.Id == DimStyleId.Standard) ? dimStyles : dimStyles.Insert(0, DimStyle.CreateStandard(units));
+                leaderStyles = leaderStyles.Any(l => l.Id == LeaderStyleId.Standard) ? leaderStyles : leaderStyles.Insert(0, LeaderStyle.CreateStandard(units));
+            }
+
             var context = new ReadContext(
                 textStyles.GroupBy(s => s.Id).ToDictionary(g => g.Key, g => g.First()),
                 dimStyles.GroupBy(s => s.Id).ToDictionary(g => g.Key, g => g.First()),
@@ -333,13 +400,16 @@ public static class NativeFormat
             {
                 Version = version,
                 LeaderStyles = leaderStyles.GroupBy(s => s.Id).ToDictionary(g => g.Key, g => g.First()),
+                Problems = problems,
             };
 
             // Schema 3 adds block definitions; older files have none.
-            var blocks = version >= 3 ? ReadBlocks(GetArray(root, "blocks"), context) : [];
+            var blocks = version >= 3
+                ? Salvage(problems, () => ReadBlocks(GetArray(root, "blocks"), context), [], "Block definitions (inserts of them are removed)")
+                : [];
             context = context with { Blocks = blocks.ToDictionary(b => b.Id) };
 
-            var entitiesElement = GetArray(root, "entities");
+            var entitiesElement = ArrayOr(root, "entities", problems);
             if (entitiesElement.GetArrayLength() > DrawingState.MaxEntities)
             {
                 throw new NativeFormatException($"The drawing has more than {DrawingState.MaxEntities:N0} entities.");
@@ -353,25 +423,19 @@ public static class NativeFormat
             LayoutId? activeLayout = null;
             if (version >= 4)
             {
-                var layoutsElement = GetArray(root, "layouts");
+                var layoutsElement = ArrayOr(root, "layouts", problems);
                 if (layoutsElement.GetArrayLength() > Layout.MaxLayouts)
                 {
                     throw new NativeFormatException($"The drawing has more than {Layout.MaxLayouts} layouts.");
                 }
 
                 var paperContext = context with { Units = LengthUnit.Millimeter }; // paper dimensions measure millimetres
-                var list = ImmutableList.CreateBuilder<Layout>();
-                foreach (var item in layoutsElement.EnumerateArray())
-                {
-                    list.Add(ReadLayout(item, list.Count + 1, paperContext, entities));
-                }
-
-                layouts = list.ToImmutable();
-                if (GetString(settings, "activeLayout", required: false) is { } activeText)
-                {
-                    activeLayout = Guid.TryParseExact(activeText, "D", out var g) ? new LayoutId(g)
-                        : throw new NativeFormatException("'activeLayout' is not a valid identifier");
-                }
+                var layoutIndex = 0;
+                layouts = ReadEach(layoutsElement, item => ReadLayout(item, ++layoutIndex, paperContext, entities), problems, "layout");
+                activeLayout = Salvage(problems, () => GetString(settings, "activeLayout", required: false) is { } activeText
+                    ? Guid.TryParseExact(activeText, "D", out var g) ? new LayoutId(g)
+                        : throw new NativeFormatException("'activeLayout' is not a valid identifier")
+                    : (LayoutId?)null, null, "Active layout");
             }
 
             var state = new DrawingState
@@ -395,11 +459,25 @@ public static class NativeFormat
                 Layouts = layouts,
                 ActiveLayoutId = activeLayout,
                 Constraints = root.TryGetProperty("constraints", out var constraintsElement)
-                    ? version >= ConstraintSchemaVersion
+                    ? Salvage(problems, () => version >= ConstraintSchemaVersion
                         ? ReadConstraints(constraintsElement)
-                        : throw new NativeFormatException($"constraints need schema version {ConstraintSchemaVersion} or later")
+                        : throw new NativeFormatException($"constraints need schema version {ConstraintSchemaVersion} or later"), [], "Constraints")
+                    : [],
+                Groups = root.TryGetProperty("groups", out var groupsElement)
+                    ? Salvage(problems, () => version >= GroupSchemaVersion
+                        ? ReadGroups(groupsElement)
+                        : throw new NativeFormatException($"groups need schema version {GroupSchemaVersion} or later"), [], "Groups")
                     : [],
             };
+
+            if (problems is not null)
+            {
+                var report = DrawingRepair.Repair(state, Tolerance.Default);
+                problems.AddRange(report.Fixes);
+                return report.State is { } repaired
+                    ? new NativeDrawing(documentId, repaired)
+                    : throw new NativeFormatException($"The drawing could not be repaired: {report.Unfixable}");
+            }
 
             var error = state.Validate(Tolerance.Default);
             if (error is not null)
@@ -409,6 +487,101 @@ public static class NativeFormat
 
             return new NativeDrawing(documentId, state);
         }
+    }
+
+    private static ImmutableList<Group> ReadGroups(JsonElement array)
+    {
+        if (array.ValueKind != JsonValueKind.Array)
+        {
+            throw new NativeFormatException("'groups' must be an array");
+        }
+
+        if (array.GetArrayLength() > Grouping.MaxGroups)
+        {
+            throw new NativeFormatException($"The drawing has more than {Grouping.MaxGroups:N0} groups.");
+        }
+
+        var list = ImmutableList.CreateBuilder<Group>();
+        foreach (var g in array.EnumerateArray())
+        {
+            var members = GetArray(g, "members");
+            if (members.GetArrayLength() > DrawingState.MaxEntities)
+            {
+                throw new NativeFormatException("A group lists too many objects.");
+            }
+
+            list.Add(new Group(new GroupId(GetGuid(g, "id")), GetString(g, "name", maxLength: Group.MaxNameLength)!,
+                [.. members.EnumerateArray().Select(m => m.ValueKind == JsonValueKind.String && Guid.TryParseExact(m.GetString(), "D", out var id)
+                    ? new EntityId(id)
+                    : throw new NativeFormatException("A group member is not a valid identifier."))]));
+        }
+
+        return list.ToImmutable();
+    }
+
+    private static readonly JsonElement EmptyArray = ParseElement("[]");
+    private static readonly JsonElement EmptyObject = ParseElement("{}");
+
+    private static JsonElement ParseElement(string json)
+    {
+        using var doc = JsonDocument.Parse(json);
+        return doc.RootElement.Clone();
+    }
+
+    /// <summary>What a damaged part of a file can throw while it is read.</summary>
+    private static bool IsDamage(Exception ex) =>
+        ex is NativeFormatException or InvalidOperationException or ArgumentException or FormatException or KeyNotFoundException;
+
+    /// <summary>Reads a value; when recovering, a damaged one is listed and replaced by <paramref name="fallback"/>.</summary>
+    private static T Salvage<T>(List<string>? problems, Func<T> read, T fallback, string what)
+    {
+        if (problems is null)
+        {
+            return read();
+        }
+
+        try
+        {
+            return read();
+        }
+        catch (Exception ex) when (IsDamage(ex))
+        {
+            problems.Add($"{what} could not be read: {ex.Message}");
+            return fallback;
+        }
+    }
+
+    private static JsonElement ArrayOr(JsonElement obj, string name, List<string>? problems) =>
+        Salvage(problems, () => GetArray(obj, name), EmptyArray, $"'{name}'");
+
+    private static JsonElement ObjectOr(JsonElement obj, string name, List<string>? problems) =>
+        Salvage(problems, () => GetObject(obj, name), EmptyObject, $"'{name}'");
+
+    /// <summary>Reads each item; when recovering, a damaged item is listed and skipped.</summary>
+    private static ImmutableList<T> ReadEach<T>(JsonElement array, Func<JsonElement, T> read, List<string>? problems, string what)
+    {
+        var list = ImmutableList.CreateBuilder<T>();
+        var index = 0;
+        foreach (var item in array.EnumerateArray())
+        {
+            index++;
+            if (problems is null)
+            {
+                list.Add(read(item));
+                continue;
+            }
+
+            try
+            {
+                list.Add(read(item));
+            }
+            catch (Exception ex) when (IsDamage(ex))
+            {
+                problems.Add($"Skipped {what} {index}: {ex.Message}");
+            }
+        }
+
+        return list.ToImmutable();
     }
 
     private static readonly (ConstraintKind Kind, string Name)[] ConstraintKinds =
@@ -558,6 +731,11 @@ public static class NativeFormat
             {
                 entity = ReadEntity(item, index, context);
             }
+            catch (Exception ex) when (context.Problems is not null && IsDamage(ex))
+            {
+                context.Problems.Add(what == "Entity" ? $"Skipped damaged object: {ex.Message}" : $"{what}: skipped damaged object: {ex.Message}");
+                continue;
+            }
             catch (NativeFormatException ex) when (what != "Entity")
             {
                 throw new NativeFormatException($"{what}: {ex.Message}", ex);
@@ -565,6 +743,12 @@ public static class NativeFormat
 
             if (!entities.TryAdd(entity.Id, entity))
             {
+                if (context.Problems is not null)
+                {
+                    context.Problems.Add($"Skipped object {index}{(what == "Entity" ? "" : $" of {what}")}: its identifier repeats another object's.");
+                    continue;
+                }
+
                 var message = $"entity {index} repeats an identifier already used in this file.";
                 throw new NativeFormatException(what == "Entity" ? $"Entity {index} repeats an identifier already used in this file." : $"{what}: {message}");
             }
@@ -685,6 +869,9 @@ public static class NativeFormat
         public int Version { get; init; } = CurrentSchemaVersion;
 
         public IReadOnlyDictionary<LeaderStyleId, LeaderStyle> LeaderStyles { get; init; } = new Dictionary<LeaderStyleId, LeaderStyle>();
+
+        /// <summary>While recovering (D-065): where skipped objects are listed; null when reading normally.</summary>
+        public List<string>? Problems { get; init; }
 
         /// <summary>Resolved block definitions (after the blocks table is read).</summary>
         public IReadOnlyDictionary<BlockId, BlockDefinition> Blocks { get; init; } = new Dictionary<BlockId, BlockDefinition>();
@@ -1124,6 +1311,10 @@ public static class NativeFormat
         w.WriteBoolean("detached", d.IsDetached);
         WriteRef(w, "ref1", d.Ref1);
         WriteRef(w, "ref2", d.Ref2);
+        if (d.Breaks is { } breaks)
+        {
+            WritePoints(w, "breaks", breaks.Points);
+        }
     }
 
     private static void WriteRef(Utf8JsonWriter w, string name, DimRef? r)
@@ -1184,6 +1375,9 @@ public static class NativeFormat
             SizeFactor = ReadSizeFactor(e),
             Ref1 = ReadRef(e, "ref1"),
             Ref2 = ReadRef(e, "ref2"),
+            Breaks = context.Version >= GroupSchemaVersion && e.TryGetProperty("breaks", out _)
+                ? new DimBreaks(ReadPoints(e, "breaks", DimBreaks.MaxPoints))
+                : null,
         };
     }
 

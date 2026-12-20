@@ -25,6 +25,7 @@ public partial class MainWindow : Window
     private const int MaxHistoryLines = 200;
     private readonly CommandRegistry _registry;
     private readonly DraftingSettings _drafting = new();
+    private readonly WindowsObjectClipboard _clipboard = new();
     private readonly List<DocumentSession> _sessions = [];
     private DocumentSession? _active;
     private int _nextDrawingNumber = 1;
@@ -46,6 +47,8 @@ public partial class MainWindow : Window
         RegisterAttachmentCommands();
         RegisterInterchangeCommands();
         RegisterLayoutCommands();
+        RegisterDialogCommands();
+        RegisterRecoverCommand();
         LoadPreferences();
         BuildRibbon();
         BuildSnapMenu();
@@ -95,7 +98,7 @@ public partial class MainWindow : Window
     {
         var replace = _active is { IsPristine: true } ? _active : null;
         var number = replace?.Number ?? _nextDrawingNumber++;
-        var engine = new CommandEngine(document, _registry, new SelectionSet(), this) { Drafting = _drafting };
+        var engine = new CommandEngine(document, _registry, new SelectionSet(), this) { Drafting = _drafting, Clipboard = _clipboard, FileWriter = this };
         var session = new DocumentSession(document, engine, path, number);
         var index = replace is null ? _sessions.Count : _sessions.IndexOf(replace);
         _sessions.Insert(index, session);
@@ -221,7 +224,7 @@ public partial class MainWindow : Window
 
     private void OpenSessionAfterClose(LengthUnit units, DocumentSession closing)
     {
-        var engine = new CommandEngine(new CadDocument(units), _registry, new SelectionSet(), this) { Drafting = _drafting };
+        var engine = new CommandEngine(new CadDocument(units), _registry, new SelectionSet(), this) { Drafting = _drafting, Clipboard = _clipboard, FileWriter = this };
         var fresh = new DocumentSession(engine.Document, engine, null, _nextDrawingNumber++);
         _sessions.Add(fresh);
         Activate(fresh);
@@ -293,6 +296,7 @@ public partial class MainWindow : Window
     {
         Selection.Reconcile(_document.State);
         SyncViewSpace();
+        ShowNewObjects(e);
         RebuildLayoutTabs();
         RefreshTitle();
         RefreshUndoRedo();
@@ -587,8 +591,25 @@ public partial class MainWindow : Window
                 CycleTabs(shift ? -1 : 1);
                 e.Handled = true;
                 break;
+            case Key.A when ctrl && shift && commandTextEmpty:
+                ToggleGroupSelection();
+                e.Handled = true;
+                break;
             case Key.A when ctrl && commandTextEmpty && _engine.IsIdle:
                 RunCommand("SELECTALL");
+                e.Handled = true;
+                break;
+            // Objects to and from the clipboard (D-063); with text in the command line these keys edit the text.
+            case Key.C when ctrl && commandTextEmpty && drawingFocus:
+                RunCommand(shift ? "COPYBASE" : "COPYCLIP");
+                e.Handled = true;
+                break;
+            case Key.X when ctrl && commandTextEmpty && drawingFocus:
+                RunCommand("CUTCLIP");
+                e.Handled = true;
+                break;
+            case Key.V when ctrl && commandTextEmpty && drawingFocus:
+                RunCommand(shift ? "PASTEORIG" : "PASTECLIP");
                 e.Handled = true;
                 break;
             case Key.Delete when commandTextEmpty && _engine.IsIdle && Selection.Count > 0:
@@ -719,10 +740,13 @@ public partial class MainWindow : Window
     private void NewDrawing()
     {
         var dialog = new NewDrawingDialog(_document.State.Units) { Owner = this };
-        if (dialog.ShowDialog() == true)
+        if (dialog.ShowDialog() == true && dialog.Setup is { } setup)
         {
-            OpenSession(new CadDocument(dialog.SelectedUnits), null);
-            StatusMessage.Text = $"New drawing in {UnitConversion.Abbreviation(dialog.SelectedUnits)}.";
+            var session = OpenSession(setup.Create(), null);
+            session.HomeArea = setup.SheetArea;
+            FitSpace();
+            AfterViewChange();
+            StatusMessage.Text = $"New drawing in {UnitConversion.Abbreviation(setup.Units)}. {setup.Describe()}";
         }
     }
 

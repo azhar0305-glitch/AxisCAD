@@ -89,6 +89,12 @@ public sealed record DimensionEntity(EntityId Id, LayerId LayerId, DimensionKind
     /// <summary>True when a source object was erased or changed so that it no longer has the referenced feature.</summary>
     public bool IsDetached { get; init; }
 
+    /// <summary>Where the extension and dimension lines are drawn with a gap (DIMBREAK, D-067); null for none.</summary>
+    public DimBreaks? Breaks { get; init; }
+
+    /// <summary>The extension and dimension lines as drawn without breaks: what DIMBREAK looks for crossings on.</summary>
+    public IReadOnlyList<(Point2 Start, Point2 End)> BreakableLines => Graphics.BreakableLines;
+
     public bool IsAssociative => !IsDetached && (Ref1 is not null || Ref2 is not null);
 
     public override string TypeName => Kind switch
@@ -179,6 +185,11 @@ public sealed record DimensionEntity(EntityId Id, LayerId LayerId, DimensionKind
         if (!double.IsFinite(Rotation))
         {
             return "Dimension rotation is not finite.";
+        }
+
+        if (Breaks?.Validate() is { } breakError)
+        {
+            return breakError;
         }
 
         if (Override is { } o && (o.Length > MaxOverrideLength || o.Any(char.IsControl)))
@@ -278,6 +289,7 @@ public sealed record DimensionEntity(EntityId Id, LayerId LayerId, DimensionKind
             P3 = transform.Apply(P3),
             LinePoint = transform.Apply(LinePoint),
             Rotation = Kind is DimensionKind.Linear or DimensionKind.Ordinate ? u.Angle : Rotation,
+            Breaks = Breaks?.Transform(transform),
         };
     }
 

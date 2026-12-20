@@ -11,6 +11,7 @@ public sealed class Transaction : IDisposable
 {
     private readonly CadDocument _document;
     private readonly HashSet<EntityId> _touched = [];
+    private readonly List<EntityId> _added = [];
     private bool _closed;
 
     internal Transaction(CadDocument document, string description)
@@ -21,6 +22,9 @@ public sealed class Transaction : IDisposable
     }
 
     public string Description { get; }
+
+    /// <summary>The objects added with <see cref="Add"/>, in order (some may have been removed again).</summary>
+    public IReadOnlyList<EntityId> Added => _added;
 
     /// <summary>The state including this transaction's pending changes.</summary>
     public DrawingState Working { get; private set; }
@@ -37,6 +41,7 @@ public sealed class Transaction : IDisposable
 
         Working = (Working with { Entities = Working.Entities.Add(entity.Id, entity) }).AppendToActive(entity.Id);
         _touched.Add(entity.Id);
+        _added.Add(entity.Id);
     }
 
     public void Replace(Entity entity)
@@ -116,6 +121,7 @@ public sealed class Transaction : IDisposable
         }
 
         Working = Associativity.Update(Working, _fullValidation ? null : _touched, _touched);
+        Working = Grouping.Prune(Working); // erased objects leave their groups (D-066)
         _closed = true;
         _document.Complete(this, Working, _fullValidation ? ImmutableArray<EntityId>.Empty : _touched.ToImmutableArray(), committed: true);
     }

@@ -525,7 +525,7 @@ public sealed class DimStyleCommand : CadCommand
 
     private Step _step;
 
-    public override string Name => "DIMSTYLE";
+    public override string Name => "-DIMSTYLE";
 
     public override Prompt Prompt
     {

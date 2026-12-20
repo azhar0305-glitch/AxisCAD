@@ -32,6 +32,8 @@ public sealed class EraseCommand : CadCommand
             return;
         }
 
+        var erased = ids.Select(id => state.Entities[id]).ToList();
+        var space = state.ActiveLayoutId;
         if (Context.TryCommit(ids.Count == 1 ? "Erase" : $"Erase {ids.Count} objects", tx =>
             {
                 foreach (var id in ids)
@@ -41,6 +43,7 @@ public sealed class EraseCommand : CadCommand
             }))
         {
             Context.Selection.Clear();
+            Context.LastErased = new ErasedObjects(erased, space);
             Context.Info(ids.Count == 1 ? "1 object erased." : $"{ids.Count} objects erased.");
         }
 

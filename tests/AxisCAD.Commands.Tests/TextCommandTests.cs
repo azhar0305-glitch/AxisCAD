@@ -125,21 +125,21 @@ public class TextCommandTests
     {
         var (e, doc) = Create();
         Type(e, "TEXT", "0,0", "10", "0", "ABC", "");
-        Type(e, "ST", "N", "Narrow", "W", "0.5", "");
+        Type(e, "-ST", "N", "Narrow", "W", "0.5", "");
         Assert.True(e.IsIdle);
         Assert.Equal("Narrow", doc.State.CurrentTextStyle.Name);
         Assert.Equal(0.5, doc.State.CurrentTextStyle.WidthFactor);
         Assert.Equal(1, Assert.Single(Texts(doc)).Style.WidthFactor); // existing text keeps Standard
 
-        Type(e, "ST", "C", "Standard", "W", "0.75", "");
+        Type(e, "-ST", "C", "Standard", "W", "0.75", "");
         Assert.Equal(0.75, Assert.Single(Texts(doc)).Style.WidthFactor);   // restyled
-        Type(e, "ST", "R", "Other");
+        Type(e, "-ST", "R", "Other");
         Assert.Equal(CommandMessageKind.Error, e.History[^1].Kind);          // Standard keeps its name
         Type(e, "", "W", "500");
         Assert.Equal(CommandMessageKind.Error, e.History[^1].Kind);          // width factor out of range
         e.Cancel();
 
-        Type(e, "ST", "H", "4", "");                                         // fixed height: TEXT skips the height prompt
+        Type(e, "-ST", "H", "4", "");                                         // fixed height: TEXT skips the height prompt
         Type(e, "TEXT", "0,50", "0", "FIXED", "");
         Assert.Equal(4, Texts(doc)[1].Height, Eps);
     }

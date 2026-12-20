@@ -216,7 +216,7 @@ public class SnapTests
     {
         var doc = new CadDocument(LengthUnit.Millimeter);
         var e = new CommandEngine(doc, CommandCatalog.CreateDefault());
-        e.SubmitText("OS");
+        e.SubmitText("-OS");
         e.SubmitText("NEA");
         e.SubmitText("END");
         e.SubmitText("");

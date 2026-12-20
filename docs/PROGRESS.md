@@ -1338,6 +1338,65 @@ The user asked for the window to look like a commercial CAD product's. Copying i
   - Build clean; full suite 1,029 tests, 1,028 passed, 1 skipped.
 - Seen in the real app (smoke.ps1 with private preferences, screenshot): the first version drew the icon's arms in the axis colours, right on top of the red and green axis lines, so only the labels and square showed. They are now drawn in the theme's foreground colour. The second screenshot shows the white L with X and Y labels and the square at the origin. CURSORSIZE and CURSORCOLOR were checked by the rendering and command tests, not yet by hand in the running app.
 
+### Installers rebuilt after D-060 (2026-12-20)
+- On request ("rebuild the installers"), scripts/package.ps1 rebuilt artifacts/release from commit c2a0e4d. They are still named rc.3; the version reads 1.0.0-rc.3+c2a0e4d. Package smoke test: PASS. Setup SHA-256 51f126b8…7068f4, zip 58e15b8a…3d7610.
+- Not install-tested and not published. A public release of these changes should be numbered rc.4.
+
+### Settings dialogs (2026-12-20, D-061)
+- Requested: commands that open pop-up windows for styles and settings, as in CADCraft (functional reference only). The user chose all four groups: dimension styles; text and leader styles; units and drafting settings; and a new options window.
+- New:
+  - DIMSTYLE, STYLE and MLEADERSTYLE open style windows: list, New, Set current, settings, a sample line for dimension styles.
+  - UNITS: units, what happens to existing objects, decimal places and inch fraction, sample.
+  - DSETTINGS (also OSNAP): snap spacing, grid snap, grid, angle constraint, polar angle, tracking, dynamic input, object snap and its 14 modes.
+  - OPTIONS: crosshair size and colour, axis icon, theme, properties panel, autosave.
+  - The command-line versions are -DIMSTYLE, -STYLE, -MLEADERSTYLE, -UNITS and -OSNAP; the registry accepts one leading minus.
+  - The ribbon gained View › Settings (Units, Drafting settings, Options).
+- Each style window commits its whole table in one transaction (StyleTableEdits). The units window applies units and precision in one transaction (UnitChange.Apply was split so it can join a caller's transaction). Drafting aids and options are preferences, applied at once.
+- Tests:
+  - SettingsDialogTests (10): a dimension style edit plus a new current style in one undo step, restyling an existing dimension, and undone in one Ctrl+Z; Standard keeps its name; duplicate names are rejected; an unchanged table adds no undo step; styles cannot be removed; bad field values are rejected and leave the style unchanged; text and leader tables; units with fraction precision rescaled in one step and undone; unitless keeps the numbers; bad precision is rejected; drafting settings (snap spacing as an edit, polar, snap modes); options validation; the -NAME commands resolve.
+  - Existing tests moved to the -NAME commands. RibbonLayoutTests lists the window's dialog commands.
+  - Build clean; full suite 1,039 tests, 1,038 passed, 1 skipped.
+- Seen in the real app with a scratchpad UI Automation script (private preferences and recovery folder; aborts if another program has focus): RESULT PASS.
+  - Each command (DIMSTYLE, D, STYLE, MLEADERSTYLE, UNITS, DSETTINGS, OS, OPTIONS) opened its window with keyboard focus inside AxisCAD.
+  - DIMSTYLE overall scale 50 restyled a 3600 mm dimension (text drawn 125 high) and the status read "Dimension styles: 1 changed. Current dimension style: 'Standard'."
+  - A text height of -1 kept the window open with "Text height must be greater than zero."; Esc left "Cancelled: nothing changed."
+  - UNITS decimal places 3 gave "Lengths show 3 decimal places."
+  - OPTIONS crosshair 20 % showed a short crosshair.
+  - -DIMSTYLE still prompted at the command line.
+- The screenshots showed three faults, fixed before the final run:
+  - The style list kept the system's white list colours in the dark theme. Its rows now use the theme, and the selected row is raised with an accent bar.
+  - Check box text was grey on the dark panel.
+  - Lengths were rounded to the display precision (0.625 read 0.62). They now show up to six decimals.
+  - Windows without a list also had an empty strip on the left.
+- Not run: the full ui-scenario.ps1 (its UNITS step now types -UNITS), Narrator on the new windows, the light theme.
+
+### Everyday commands and ease of use (2026-12-20, D-062 to D-067)
+- Requested: after "WHAT ELSE ARE MISSING", the user chose "1. 2. A, B AND C": the whole list of missing everyday commands, plus the new-drawing setup (A), zoom to objects drawn outside the view (B) and Esc keeping LINE and PLINE segments (C). The properties panel default (E) was not chosen and is unchanged.
+- New:
+  - NEW opens a setup window: units, print scale, paper, orientation, with a summary of the sheet area; the drawing opens zoomed to it (D-062).
+  - Esc in LINE and PLINE keeps the segments drawn so far as one undo step (D-062).
+  - A commit that adds objects outside the view zooms out to show them; ZOOM P goes back; an OPTIONS check box turns it off (D-062).
+  - Clipboard: COPYCLIP, CUTCLIP, COPYBASE, PASTECLIP, PASTEORIG with Ctrl+C, Ctrl+X, Ctrl+Shift+C, Ctrl+V, Ctrl+Shift+V (D-063).
+  - OOPS, SELECTSIMILAR, SCALETEXT, TXT2MTXT, LAYISO, LAYUNISO, LAYOFF, LAYFRZ, LAYON, LAYTHW, LAYMRG, DIVIDE, MEASURE, ALIGN, PURGE, OVERKILL, WBLOCK (D-064).
+  - AUDIT and RECOVER, sharing `DrawingRepair` (D-065).
+  - GROUP and UNGROUP; picks select whole groups (OPTIONS or Ctrl+Shift+A turn it off) (D-066).
+  - DIMBREAK (D-067).
+  - Native format schema 14 (groups, dimension breaks), written only when a drawing uses them.
+  - Ribbon: Draw (Divide, Measure), Modify (Align), a Groups group, Dimensions (Break), Blocks (Write), View › Clean up (Purge, Overkill, Audit, Recover), with original icons.
+- Tests (new classes): ClipboardCommandTests (5), DrawingSetupTests (3), EverydayToolTests (7), CleanupAndLayoutToolTests (5), WriteBlockAndAuditTests (4), GroupCommandTests (3), DimBreakCommandTests (2), RecoverFormatTests (3), GroupFormatTests (1), DrawingRepairTests (2); engine tests for Esc; the commit event's added objects; preferences round trip. Build clean; full suite 1,076 tests, 1,075 passed, 1 skipped, 0 failed.
+- Seen in the real app with a scratchpad UI Automation script (private preferences and recovery folder; input only to its own AxisCAD, aborting if another program has focus): RESULT PASS.
+  - NEW with print scale 1:50 showed "A3 landscape at 1:50 covers 21000 × 14850 mm of the drawing" and opened at that area with annotation scale 1:50.
+  - LINE with three points then Esc: "Kept the 2 segments drawn."
+  - A line to 100000,60000 zoomed the view out to show it ("Zoomed out to show what was drawn outside the view…"); ZOOM P went back.
+  - GROUP of a line and a circle; one mouse pick on the line then ERASE erased 2 objects; OOPS restored 2; after Ctrl+Shift+A one pick erased 1.
+  - DIMBREAK on a dimension crossed by a line: "Broke 1 dimension at 1 crossing." The screenshot shows the gap.
+  - The View tab shows the Clean up group.
+- Not run in the real app:
+  - Ctrl+C/Ctrl+V on the Windows clipboard: this would have replaced whatever the user had copied. The commands are tested with an in-memory clipboard; the Windows clipboard adapter has no automated test.
+  - The WBLOCK save dialog and the RECOVER open dialog and report.
+  - Narrator on the new windows; the light theme.
+- Limits, as recorded in the decisions: dimension breaks are fixed points (run DIMBREAK again after changes); copies of grouped objects are not grouped; RECOVER cannot read files that are not valid JSON; AUDIT normally finds nothing in an open drawing, because every commit is validated.
+
 ### Remaining for the M6 gate
 - Narrator by ear: done 2026-12-19 (above), for the main window, the drawing and Layer colour.
 - Physical 100-mm print check (carried over from M5; needs the user and a printer).

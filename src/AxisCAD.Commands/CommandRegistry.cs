@@ -88,11 +88,16 @@ public sealed class CommandRegistry
             .ToList();
     }
 
+    /// <summary>
+    /// Letters, digits and '_', with an optional leading '-': by convention "-NAME" is the command-line version of a
+    /// command whose plain name opens a dialog (D-061).
+    /// </summary>
     private static void ValidateToken(string token)
     {
-        if (string.IsNullOrWhiteSpace(token) || token.Any(c => !char.IsAsciiLetterOrDigit(c) && c != '_'))
+        var body = token is ['-', .. var rest] ? rest : token;
+        if (string.IsNullOrWhiteSpace(body) || body.Any(c => !char.IsAsciiLetterOrDigit(c) && c != '_'))
         {
-            throw new CommandRegistrationException($"'{token}' is not a valid command token (letters, digits and '_' only).");
+            throw new CommandRegistrationException($"'{token}' is not a valid command token (letters, digits and '_', optionally after one leading '-').");
         }
     }
 }

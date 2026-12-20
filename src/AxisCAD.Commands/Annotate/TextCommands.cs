@@ -710,7 +710,7 @@ public sealed class StyleCommand : CadCommand
 
     private Step _step;
 
-    public override string Name => "STYLE";
+    public override string Name => "-STYLE";
 
     public override Prompt Prompt
     {

@@ -22,7 +22,7 @@ public sealed class UnitsCommand : CadCommand
     private static readonly PromptOption Reinterpret = new("I", "Reinterpret");
     private LengthUnit? _target;
 
-    public override string Name => "UNITS";
+    public override string Name => "-UNITS";
 
     public override Prompt Prompt => _target is null
         ? new Prompt($"Drawing units (current {UnitConversion.Abbreviation(Context.Units)})", PromptInput.Enter, Choices.Select(c => c.Option).ToList())

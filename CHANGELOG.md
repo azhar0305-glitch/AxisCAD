@@ -6,6 +6,25 @@
 - Crosshair size and colour can be set and are remembered: CURSORSIZE (1 to 100 percent of the drawing area; 100 runs edge to edge, as before) and CURSORCOLOR (#RRGGBB or R,G,B, or T for the theme's colour).
 - An X/Y axis icon shows the directions of the axes in model space: at the origin when it fits there, otherwise in the lower-left corner. AXISICON turns it off or on. It is on by default.
 
+### Settings windows
+- DIMSTYLE, STYLE and MLEADERSTYLE open windows to create styles, change their settings and choose the current one. OK applies everything as one undo step.
+- UNITS opens a window for units and display precision; DSETTINGS (also OSNAP) for snap spacing, grid, ortho or polar tracking and the object snaps; OPTIONS (new) for crosshair, axis icon, theme, properties panel and autosave. The View tab has a Settings group for these three.
+- The command-line versions are now -DIMSTYLE, -STYLE, -MLEADERSTYLE, -UNITS and -OSNAP. Scripts that typed the old names need the minus added.
+
+### Easier everyday drawing
+- NEW asks for units, print scale, paper and orientation, and opens the drawing zoomed to the sheet area at that scale.
+- Esc in LINE and PLINE keeps the segments drawn so far (it used to discard them).
+- When a command adds objects outside the view, the view zooms out to show them (ZOOM P goes back; OPTIONS turns it off).
+
+### New commands
+- Clipboard: Ctrl+C, Ctrl+X, Ctrl+V (COPYCLIP, CUTCLIP, PASTECLIP), COPYBASE and PASTEORIG, between drawings and AxisCAD windows.
+- GROUP and UNGROUP; picking one member picks the group (Ctrl+Shift+A toggles).
+- PURGE, OVERKILL, AUDIT and RECOVER.
+- ALIGN, DIVIDE, MEASURE, OOPS, SELECTSIMILAR, WBLOCK.
+- SCALETEXT, TXT2MTXT, DIMBREAK.
+- LAYISO, LAYUNISO, LAYOFF, LAYFRZ, LAYON, LAYTHW, LAYMRG.
+- Drawings with groups or dimension breaks are saved in format version 14, which earlier AxisCAD releases cannot open; other drawings keep their older version.
+
 ## 1.0.0-rc.3 — 2026-12-20 (release candidate, unsigned)
 
 Third release candidate and the first public one, built by GitHub Actions from github.com/azhar0305-glitch/AxisCAD. It contains everything in rc.2 plus the sections below. The drawing file format is the same as in rc.2 (the file and DXF code is unchanged). The open release items at the end still apply.
