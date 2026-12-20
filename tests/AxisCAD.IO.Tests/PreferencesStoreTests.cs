@@ -30,6 +30,9 @@ public sealed class PreferencesStoreTests : IDisposable
             RibbonCollapsed = true,
             SnapModes = ["Endpoint", "Nearest"],
             AutosaveMinutes = 2.5,
+            CrosshairSizePercent = 5,
+            CrosshairColor = "#FFB000",
+            ShowAxisIcon = false,
         }.WithRecent(File("a.axcad")).WithRecent(File("b.dxf"));
         var path = File("sub/Preferences.json");
         PreferencesStore.Save(path, p); // creates the folder
@@ -86,6 +89,35 @@ public sealed class PreferencesStoreTests : IDisposable
         Assert.Equal(45, p.PolarIncrementDegrees);
         Assert.Equal(5, p.AutosaveMinutes);
         Assert.Equal([absolute], p.RecentFiles);
+    }
+
+    [Theory]
+    [InlineData("0", "\"red\"", "\"no\"")]
+    [InlineData("101", "\"#12345\"", "1")]
+    [InlineData("2.5", "7", "null")]
+    public void Bad_crosshair_and_axis_icon_values_fall_back_to_the_defaults(string size, string color, string icon)
+    {
+        System.IO.File.WriteAllText(File(), $$"""
+            {"format":"AxisCAD.Preferences","version":1,"crosshairSizePercent":{{size}},"crosshairColor":{{color}},"showAxisIcon":{{icon}}}
+            """);
+        var p = PreferencesStore.Load(File(), out var problem);
+        Assert.Null(problem);
+        Assert.Equal(UserPreferences.MaxCrosshairSizePercent, p.CrosshairSizePercent);
+        Assert.Null(p.CrosshairColor);
+        Assert.True(p.ShowAxisIcon);
+    }
+
+    [Fact]
+    public void Older_files_without_the_crosshair_settings_get_the_defaults_and_the_colour_is_left_out_when_unset()
+    {
+        System.IO.File.WriteAllText(File(), """{"format":"AxisCAD.Preferences","version":1,"theme":"dark"}""");
+        var p = PreferencesStore.Load(File(), out _);
+        Assert.Equal(100, p.CrosshairSizePercent);
+        Assert.Null(p.CrosshairColor);
+        Assert.True(p.ShowAxisIcon);
+        var json = System.Text.Encoding.UTF8.GetString(PreferencesStore.Serialize(p));
+        Assert.DoesNotContain("crosshairColor", json, StringComparison.Ordinal);
+        Assert.Contains("\"crosshairSizePercent\": 100", json, StringComparison.Ordinal);
     }
 
     [Fact]

@@ -1328,6 +1328,16 @@ The user asked for the window to look like a commercial CAD product's. Copying i
 - Two outdated changelog lines were corrected on main after the tag: the licence item, and the Narrator limitation.
 - SignPath's conditions (signpath.org/terms, read 2026-12-20) ask for team roles with links to the members. CODE_SIGNING_POLICY.md now uses their role names (Authors, Reviewers, Approvers) and links the maintainer's GitHub account, azhar0305-glitch. The application form at signpath.org/apply loads in the browser and could not be read by fetching it. Applying and turning on two-factor sign-in are the maintainer's steps.
 
+### Crosshair size and colour; X/Y axis icon (2026-12-20, D-060)
+- Requested: "add crosshair size and colour settings", then "Show y and x axis" (with a screenshot of an L-shaped X/Y marker at the origin).
+- New commands: CURSORSIZE (1 to 100 percent of the drawing area's larger side; 100 runs edge to edge), CURSORCOLOR (#RRGGBB, R,G,B, or T for the theme's colour) and AXISICON (On/Off; Enter switches). They are display preferences saved in Preferences.json; they do not touch the drawing or the undo history.
+- Tests:
+  - CursorCommandTests (8): values, rejected input, Theme, no undo entry.
+  - CursorAndAxisIconTests (5): arm length, a short crosshair stops at its arm in the chosen colour, full size reaches the edges, icon placement at the origin or the corner, icon pixels on and off.
+  - PreferencesStoreTests: the round trip includes the new values; bad values fall back individually; older files get the defaults.
+  - Build clean; full suite 1,029 tests, 1,028 passed, 1 skipped.
+- Seen in the real app (smoke.ps1 with private preferences, screenshot): the first version drew the icon's arms in the axis colours, right on top of the red and green axis lines, so only the labels and square showed. They are now drawn in the theme's foreground colour. The second screenshot shows the white L with X and Y labels and the square at the origin. CURSORSIZE and CURSORCOLOR were checked by the rendering and command tests, not yet by hand in the running app.
+
 ### Remaining for the M6 gate
 - Narrator by ear: done 2026-12-19 (above), for the main window, the drawing and Layer colour.
 - Physical 100-mm print check (carried over from M5; needs the user and a printer).

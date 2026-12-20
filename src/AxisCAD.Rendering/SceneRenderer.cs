@@ -55,6 +55,12 @@ public sealed record RenderFrame
     public IReadOnlyList<Entity> PreviewEntities { get; init; } = [];
     public IReadOnlyList<(Point2 From, Point2 To)> PreviewGuides { get; init; } = [];
     public ScreenPoint? Cursor { get; init; }
+
+    /// <summary>Crosshair arm length as a percentage of the view's larger side, 1 to 100; 100 reaches the edges (D-060).</summary>
+    public int CrosshairSizePercent { get; init; } = 100;
+
+    /// <summary>Show the X/Y axis icon: at the origin when it fits there, otherwise at the lower-left corner (D-060).</summary>
+    public bool ShowAxisIcon { get; init; }
     public bool ShowPickbox { get; init; }
     public double PickboxDips { get; init; } = 8;
     public bool ShowGrid { get; init; } = true;
@@ -147,6 +153,10 @@ public sealed class SceneRenderer : IDisposable
                 }
 
                 DrawEntities(canvas, frame, view, SpatialIndex.For(frame.State), frame.Theme, selectable: true, Linetypes.ModelUnitsPerMm(frame.State.Units, frame.State.LinetypeScale));
+                if (frame.ShowAxisIcon)
+                {
+                    DrawAxisIcon(canvas, view, frame.Theme);
+                }
             }
 
             if (frame.ShowConstraints)
@@ -580,16 +590,22 @@ public sealed class SceneRenderer : IDisposable
         _grid.Color = frame.Theme.Crosshair;
         var x = (float)Math.Round(c.X) + 0.5f;
         var y = (float)Math.Round(c.Y) + 0.5f;
+        var arm = CrosshairArm(frame.View, frame.CrosshairSizePercent);
         if (frame.IsometricAxes is { } axes)
         {
             // The crosshair follows the isometric plane's two axes (screen y points down).
-            var reach = (float)(frame.View.Width + frame.View.Height);
+            var reach = (float)(arm ?? (frame.View.Width + frame.View.Height));
             foreach (var angle in new[] { axes.First, axes.Second })
             {
                 var dx = (float)Math.Cos(angle) * reach;
                 var dy = -(float)Math.Sin(angle) * reach;
                 canvas.DrawLine(x - dx, y - dy, x + dx, y + dy, _grid);
             }
+        }
+        else if (arm is { } a)
+        {
+            canvas.DrawLine(x - (float)a, y, x + (float)a, y, _grid);
+            canvas.DrawLine(x, y - (float)a, x, y + (float)a, _grid);
         }
         else
         {
@@ -601,6 +617,63 @@ public sealed class SceneRenderer : IDisposable
         {
             var half = (float)(frame.PickboxDips / 2);
             canvas.DrawRect(SKRect.Create(x - half, y - half, half * 2, half * 2), _grid);
+        }
+    }
+
+    /// <summary>
+    /// The crosshair arm length in DIPs for a size percentage: that share of the view's larger side. Null at 100 %, where
+    /// the lines run edge to edge (D-060).
+    /// </summary>
+    public static double? CrosshairArm(ViewTransform view, int sizePercent) =>
+        sizePercent >= 100 ? null : Math.Max(1, sizePercent) / 100.0 * Math.Max(view.Width, view.Height);
+
+    /// <summary>Length of each arm of the axis icon, in DIPs.</summary>
+    public const double AxisIconArm = 40;
+
+    /// <summary>Room beside the arms for the X and Y labels, and the gap kept from the view's edges, in DIPs.</summary>
+    private const double AxisIconMargin = 16;
+
+    /// <summary>
+    /// Where the axis icon's corner goes (D-060): on the origin when the whole icon fits in the view there, so it marks
+    /// where 0,0 is; otherwise at the lower-left corner of the view, showing only the directions of X and Y.
+    /// </summary>
+    public static (ScreenPoint Corner, bool AtOrigin) AxisIconPlacement(ViewTransform view)
+    {
+        var o = view.WorldToScreen(Point2.Origin);
+        var reach = AxisIconArm + AxisIconMargin;
+        var fits = o.X >= AxisIconMargin && o.X + reach <= view.Width && o.Y - reach >= 0 && o.Y + AxisIconMargin <= view.Height;
+        return fits ? (o, true) : (new ScreenPoint(AxisIconMargin, view.Height - AxisIconMargin), false);
+    }
+
+    private void DrawAxisIcon(SKCanvas canvas, ViewTransform view, RenderTheme theme)
+    {
+        // Drawn in the foreground colour: at the origin the arms lie on the red and green axis lines and must stand out.
+        var (corner, _) = AxisIconPlacement(view);
+        var x = (float)Math.Round(corner.X) + 0.5f;
+        var y = (float)Math.Round(corner.Y) + 0.5f;
+        var arm = (float)AxisIconArm;
+        _stroke.StrokeWidth = 1;
+        _stroke.PathEffect = null;
+        _stroke.Color = theme.Foreground;
+        canvas.DrawLine(x, y, x + arm, y, _stroke);
+        canvas.DrawLine(x, y, x, y - arm, _stroke);
+        DrawIconLabel(canvas, "X", x + arm + 8, y);
+        DrawIconLabel(canvas, "Y", x, y - arm - 9);
+        _grid.Color = theme.Foreground;
+        canvas.DrawRect(SKRect.Create(x - 4, y - 4, 8, 8), _grid);
+    }
+
+    /// <summary>A short label centred on (x, y) in the built-in stroke font, in the current stroke colour.</summary>
+    private void DrawIconLabel(SKCanvas canvas, string label, float x, float y)
+    {
+        var text = TextLayout.Create(label, 11, 1, 0, 0, TextHAlign.Center, TextVAlign.Middle);
+        foreach (var s in text.Strokes)
+        {
+            for (var i = 1; i < s.Length; i++)
+            {
+                // Local text Y is up; screen Y is down.
+                canvas.DrawLine(x + (float)s[i - 1].X, y - (float)s[i - 1].Y, x + (float)s[i].X, y - (float)s[i].Y, _stroke);
+            }
         }
     }
 

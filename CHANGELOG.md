@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased (after rc.3)
+
+### Display
+- Crosshair size and colour can be set and are remembered: CURSORSIZE (1 to 100 percent of the drawing area; 100 runs edge to edge, as before) and CURSORCOLOR (#RRGGBB or R,G,B, or T for the theme's colour).
+- An X/Y axis icon shows the directions of the axes in model space: at the origin when it fits there, otherwise in the lower-left corner. AXISICON turns it off or on. It is on by default.
+
 ## 1.0.0-rc.3 — 2026-12-20 (release candidate, unsigned)
 
 Third release candidate and the first public one, built by GitHub Actions from github.com/azhar0305-glitch/AxisCAD. It contains everything in rc.2 plus the sections below. The drawing file format is the same as in rc.2 (the file and DXF code is unchanged). The open release items at the end still apply.

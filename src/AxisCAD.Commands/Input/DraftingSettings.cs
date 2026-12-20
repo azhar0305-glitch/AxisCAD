@@ -87,8 +87,54 @@ public sealed class DraftingSettings
     private bool _isometric;
     private bool _showConstraints = true;
     private IsoPlane _isoPlane = IsoPlane.Top;
+    private int _crosshairSize = FullCrosshair;
+    private CadColor? _crosshairColor;
+    private bool _showAxisIcon = true;
 
     public event EventHandler? Changed;
+
+    /// <summary>The crosshair size that reaches the edges of the drawing area.</summary>
+    public const int FullCrosshair = 100;
+
+    /// <summary>
+    /// Crosshair arm length as a percentage of the drawing area, 1 to 100 (D-060): each arm is this share of the area's
+    /// larger side long. 100 runs the lines from edge to edge.
+    /// </summary>
+    public int CrosshairSizePercent
+    {
+        get => _crosshairSize;
+        set
+        {
+            if (value is < 1 or > FullCrosshair)
+            {
+                throw new ArgumentOutOfRangeException(nameof(value), "The crosshair size must be a whole number from 1 to 100.");
+            }
+
+            Set(ref _crosshairSize, value);
+        }
+    }
+
+    /// <summary>Show the X/Y axis icon in model space: at the origin when it fits there, otherwise at the lower-left corner (D-060).</summary>
+    public bool ShowAxisIcon
+    {
+        get => _showAxisIcon;
+        set => Set(ref _showAxisIcon, value);
+    }
+
+    /// <summary>The crosshair colour, or null for the theme's colour (D-060). Only explicit RGB colours are accepted.</summary>
+    public CadColor? CrosshairColor
+    {
+        get => _crosshairColor;
+        set
+        {
+            if (value is { Kind: not CadColorKind.Rgb })
+            {
+                throw new ArgumentException("The crosshair colour must be an RGB colour.", nameof(value));
+            }
+
+            Set(ref _crosshairColor, value);
+        }
+    }
 
     /// <summary>Object snap tracking: guides from snap points picked up by hovering (D-048).</summary>
     public bool ObjectTracking

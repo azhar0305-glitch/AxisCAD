@@ -126,6 +126,9 @@ public static class CommandCatalog
         r.Register(new CommandDescriptor("OSNAP", ["OS"], "Choose running object snap modes", () => new OsnapCommand()));
         r.Register(new CommandDescriptor("POLAR", [], "Set the polar tracking angle and turn tracking on", () => new PolarCommand()));
         r.Register(new CommandDescriptor("ISODRAFT", ["ISO"], "Turn isometric drafting on in a plane, or off", () => new IsoDraftCommand()));
+        r.Register(new CommandDescriptor("CURSORSIZE", [], "Set the crosshair size as a percentage of the drawing area", () => new CursorSizeCommand()));
+        r.Register(new CommandDescriptor("AXISICON", [], "Show or hide the X/Y axis icon", () => new AxisIconCommand()));
+        r.Register(new CommandDescriptor("CURSORCOLOR", [], "Set the crosshair colour, or use the theme's colour", () => new CursorColorCommand()));
         r.Register(new CommandDescriptor("ANNOSCALE", ["CANNOSCALE"], "Set the annotation scale; annotative text, dimensions and leaders follow it", () => new AnnotationScaleCommand()));
         r.Register(new CommandDescriptor("SNAP", ["SN"], "Set the grid snap spacing", () => new SnapCommand()));
         r.Register(new CommandDescriptor("UNITS", ["UN"], "Set drawing units (rescale or reinterpret)", () => new UnitsCommand()));

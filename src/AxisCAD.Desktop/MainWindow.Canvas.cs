@@ -7,6 +7,7 @@ using AxisCAD.Commands.Input;
 using AxisCAD.Geometry;
 using AxisCAD.Model;
 using AxisCAD.Rendering;
+using SkiaSharp;
 using SkiaSharp.Views.Desktop;
 
 namespace AxisCAD.Desktop;
@@ -303,6 +304,13 @@ public partial class MainWindow : IViewController
     }
 
     /// <summary>Maps the pointer to drawing units and applies ORTHO/snap when a point is being requested.</summary>
+    /// <summary>The canvas theme, with the user's crosshair colour if one is set (D-060).</summary>
+    private RenderTheme CanvasTheme()
+    {
+        var theme = _dark ? RenderTheme.Dark : RenderTheme.Light;
+        return _drafting.CrosshairColor is { } c ? theme with { Crosshair = new SKColor(c.R, c.G, c.B) } : theme;
+    }
+
     private void UpdateCursorWorld()
     {
         if (_cursorScreen is not { } s)
@@ -460,11 +468,13 @@ public partial class MainWindow : IViewController
                 View = _view,
                 DpiScale = (float)(e.Info.Width / width), // actual pixel surface vs DIP size
                 State = _document.State,
-                Theme = _dark ? RenderTheme.Dark : RenderTheme.Light,
+                Theme = CanvasTheme(),
                 Selected = Selection.Items.ToHashSet(),
                 PreviewEntities = preview.Entities,
                 PreviewGuides = preview.Guides,
                 Cursor = _cursorScreen is not null ? _view.WorldToScreen(_cursorWorld) : null,
+                CrosshairSizePercent = _drafting.CrosshairSizePercent,
+                ShowAxisIcon = _drafting.ShowAxisIcon,
                 ShowPickbox = _engine.IsIdle || prompt.Has(PromptInput.Selection) || prompt.Has(PromptInput.Pick),
                 PickboxDips = PickboxDips,
                 ShowGrid = _drafting.Grid,

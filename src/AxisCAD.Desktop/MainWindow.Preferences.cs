@@ -59,6 +59,9 @@ public partial class MainWindow
         _drafting.ShowConstraints = p.ShowConstraints;
         _drafting.IsoPlane = p.IsoPlane switch { "left" => IsoPlane.Left, "right" => IsoPlane.Right, _ => IsoPlane.Top };
         _drafting.Isometric = p.Isometric;
+        _drafting.CrosshairSizePercent = p.CrosshairSizePercent;
+        _drafting.CrosshairColor = p.CrosshairColor is { } hex && Model.CadColor.TryParseHex(hex, out var crosshair) ? crosshair : null;
+        _drafting.ShowAxisIcon = p.ShowAxisIcon;
         if (p.SnapModes is { } names)
         {
             _drafting.Modes = DraftingSettings.ParseModes(names);
@@ -89,6 +92,9 @@ public partial class MainWindow
             ShowConstraints = _drafting.ShowConstraints,
             Isometric = _drafting.Isometric,
             IsoPlane = _drafting.IsoPlane.ToString().ToLowerInvariant(),
+            CrosshairSizePercent = _drafting.CrosshairSizePercent,
+            CrosshairColor = _drafting.CrosshairColor?.ToHex(),
+            ShowAxisIcon = _drafting.ShowAxisIcon,
             ShowLineweights = _showLineweights,
             // RibbonCollapsed is set only by the user's own hide/show click (not by the automatic hiding on short windows).
             ShowInspector = _toolToggles.Count > 0 ? Inspector.Visibility == Visibility.Visible : _preferences.ShowInspector,

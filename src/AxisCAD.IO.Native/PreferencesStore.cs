@@ -35,6 +35,18 @@ public sealed record UserPreferences
     /// <summary>Show layer lineweights on screen at their physical width (off: hairlines).</summary>
     public bool ShowLineweights { get; init; }
 
+    /// <summary>Crosshair arm length as a percentage of the drawing area, 1 to 100; 100 reaches the edges (D-060).</summary>
+    public int CrosshairSizePercent { get; init; } = MaxCrosshairSizePercent;
+
+    /// <summary>Crosshair colour as "#RRGGBB", or null for the theme's colour (D-060).</summary>
+    public string? CrosshairColor { get; init; }
+
+    /// <summary>Show the X/Y axis icon in model space (D-060).</summary>
+    public bool ShowAxisIcon { get; init; } = true;
+
+    public const int MinCrosshairSizePercent = 1;
+    public const int MaxCrosshairSizePercent = 100;
+
     /// <summary>Show the properties and layers panel at the right of the drawing (off by default).</summary>
     public bool ShowInspector { get; init; }
 
@@ -171,6 +183,13 @@ public static class PreferencesStore
             w.WriteBoolean("showLineweights", p.ShowLineweights);
             w.WriteBoolean("showInspector", p.ShowInspector);
             w.WriteBoolean("ribbonCollapsed", p.RibbonCollapsed);
+            w.WriteNumber("crosshairSizePercent", p.CrosshairSizePercent);
+            w.WriteBoolean("showAxisIcon", p.ShowAxisIcon);
+            if (p.CrosshairColor is { } crosshairColor)
+            {
+                w.WriteString("crosshairColor", crosshairColor);
+            }
+
             if (p.SnapModes is { } modes)
             {
                 w.WriteStartArray("snapModes");
@@ -209,6 +228,9 @@ public static class PreferencesStore
             : [];
         var polar = Number(root, "polarIncrementDegrees", d.PolarIncrementDegrees);
         var autosave = Number(root, "autosaveMinutes", d.AutosaveMinutes);
+        var crosshairSize = Number(root, "crosshairSizePercent", d.CrosshairSizePercent);
+        var crosshairColor = root.TryGetProperty("crosshairColor", out var cc) && cc.ValueKind == JsonValueKind.String
+            && AxisCAD.Model.CadColor.TryParseHex(cc.GetString(), out var parsedColor) ? parsedColor.ToHex() : d.CrosshairColor;
         return new UserPreferences
         {
             DarkTheme = !(root.TryGetProperty("theme", out var t) && t.ValueKind == JsonValueKind.String && t.GetString() == "light"),
@@ -227,6 +249,10 @@ public static class PreferencesStore
             ShowLineweights = Bool(root, "showLineweights", d.ShowLineweights),
             ShowInspector = Bool(root, "showInspector", d.ShowInspector),
             RibbonCollapsed = Bool(root, "ribbonCollapsed", d.RibbonCollapsed),
+            CrosshairSizePercent = crosshairSize is >= UserPreferences.MinCrosshairSizePercent and <= UserPreferences.MaxCrosshairSizePercent
+                && crosshairSize == Math.Floor(crosshairSize) ? (int)crosshairSize : d.CrosshairSizePercent,
+            CrosshairColor = crosshairColor,
+            ShowAxisIcon = Bool(root, "showAxisIcon", d.ShowAxisIcon),
             SnapModes = modes,
             AutosaveMinutes = autosave is >= 0 and <= 24 * 60 ? autosave : d.AutosaveMinutes,
             RecentFiles = recent,
