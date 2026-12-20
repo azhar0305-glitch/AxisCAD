@@ -1268,6 +1268,13 @@ The user asked for the window to look like a commercial CAD product's. Copying i
 - First attempt: github.com/unitedsiera/AxisCAD (public, empty). The push was refused ("Permission to unitedsiera/AxisCAD.git denied to azhar0305-glitch"): the browser was signed in to the user's other GitHub account. Nothing was pushed there. A push from the background shell also waited on the credential manager with no window; it was stopped, and later pushes pass `-c credential.gitHubAuthModes=browser` for that command only.
 - Requested: "use account azhar0305". GitHub has no account of that exact name (the profile API returns 404), and the account the browser used is azhar0305-glitch (id 222664344, from the public API). The user created github.com/azhar0305-glitch/AxisCAD: public, empty, default branch main, no licence or description (API checked).
 - The `public` branch was remade with the author and committer address 222664344+azhar0305-glitch@users.noreply.github.com, from the tree of `main` after this entry was committed. The remote `origin` now points to github.com/azhar0305-glitch/AxisCAD.
+- Pushed: "* [new branch] public -> main"; GitHub's main is 31e6ebe (checked with `git ls-remote`).
+
+### First GitHub CI run (2026-12-20)
+- Run 50590123552 on 31e6ebe: "Windows build and test" passed every step (locked restore, Release build, tests, publish, upload). "Core libraries on Linux" failed at "Test core projects" with exit code 2 (the only annotation). The job log needs a signed-in account, so the failing test names were not seen.
+- Cause found by reading the code: `Bad_values_fall_back_individually_and_relative_paths_are_dropped` (IO tests) expected `C:\Drawings\plan.axcad` to be kept as a recent file. `PreferencesStore` keeps only fully qualified paths, and on Linux a drive-letter path is not one, so the test cannot pass there. The program is right; the test now uses an absolute path for the system it runs on (`/drawings/plan.axcad` off Windows).
+- Searched the Geometry, Model, Commands and IO tests and core code for other system-dependent paths: only RecoveryStore tests use a `C:\` path, and they store and read it back as text, which works on Linux.
+- Checked on Windows: IO tests 153 of 153 passed. Not yet checked on Linux (no WSL or Docker here); the next CI run will show whether other Linux-only failures remain.
 
 ### Remaining for the M6 gate
 - Narrator by ear: done 2026-12-19 (above), for the main window, the drawing and Layer colour.

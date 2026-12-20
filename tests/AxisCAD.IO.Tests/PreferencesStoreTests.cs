@@ -72,9 +72,12 @@ public sealed class PreferencesStoreTests : IDisposable
     [Fact]
     public void Bad_values_fall_back_individually_and_relative_paths_are_dropped()
     {
-        System.IO.File.WriteAllText(File(), """
+        // A fully qualified path looks different on each system; the core tests also run on Linux.
+        var absolute = OperatingSystem.IsWindows() ? @"C:\Drawings\plan.axcad" : "/drawings/plan.axcad";
+        var quoted = System.Text.Json.JsonSerializer.Serialize(absolute);
+        System.IO.File.WriteAllText(File(), $$"""
             {"format":"AxisCAD.Preferences","version":1,"theme":"light","grid":"yes","polarIncrementDegrees":720,
-             "autosaveMinutes":-3,"recentFiles":["relative.axcad", 7, "C:\\Drawings\\plan.axcad"]}
+             "autosaveMinutes":-3,"recentFiles":["relative.axcad", 7, {{quoted}}]}
             """);
         var p = PreferencesStore.Load(File(), out var problem);
         Assert.Null(problem);
@@ -82,7 +85,7 @@ public sealed class PreferencesStoreTests : IDisposable
         Assert.True(p.Grid);
         Assert.Equal(45, p.PolarIncrementDegrees);
         Assert.Equal(5, p.AutosaveMinutes);
-        Assert.Equal(["C:\\Drawings\\plan.axcad"], p.RecentFiles);
+        Assert.Equal([absolute], p.RecentFiles);
     }
 
     [Fact]
