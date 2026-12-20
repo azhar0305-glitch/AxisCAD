@@ -159,7 +159,7 @@ First release candidate of AxisCAD for Windows 10 (version 2004 or later) and Wi
 - Printed scale accuracy on paper has not yet been measured on a physical printer. PDF output and the Microsoft Print to PDF driver were measured.
 - With LWT on, very large drawings redraw slowly when everything is visible (about 0.2 s per frame at 100,000 objects). Zoomed in, or with LWT off, they redraw quickly.
 - Windows contrast themes (High Contrast) are not followed; AxisCAD uses its own dark or light palette.
-- Display scaling was tested in real Windows sessions at 100, 125, 150 and 175 %. 200 % could not be set on the test display and was checked only at the window size it produces. Screen readers (Narrator) have not been checked by hand.
+- Display scaling was tested in real Windows sessions at 100, 125, 150 and 175 %. 200 % could not be set on the test display and was checked only at the window size it produces. Screen readers: Narrator was checked by ear on 2026-12-19 (see rc.3, "Screen readers and keyboard"); other screen readers have not been tried.
 
 ### Open release items (before 1.0.0)
 - Physical print check with a ruler.
