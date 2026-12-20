@@ -15,10 +15,11 @@ Third-party libraries included in the packages (listed in [THIRD_PARTY_NOTICES.m
 
 | Role | Who |
 |---|---|
-| Committers and reviewers | The project maintainer |
-| Approvers (each release is approved by hand before it is signed) | The project maintainer |
+| Authors (committers) | [azhar0305-glitch](https://github.com/azhar0305-glitch), maintainer |
+| Reviewers | [azhar0305-glitch](https://github.com/azhar0305-glitch), maintainer |
+| Approvers (each release is approved by hand before it is signed) | [azhar0305-glitch](https://github.com/azhar0305-glitch), maintainer |
 
-The maintainer's GitHub account is linked here when the repository is published. Every change from someone other than a committer is reviewed before it is merged. Team members use multi-factor authentication for GitHub and SignPath.
+AxisCAD currently has one maintainer, who holds all three roles. Every change from someone outside the team is reviewed before it is merged. Team members use multi-factor authentication for GitHub and SignPath.
 
 ## Privacy
 

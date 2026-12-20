@@ -1321,6 +1321,13 @@ The user asked for the window to look like a commercial CAD product's. Copying i
 - The user downloaded GitHub's installer and SHA256SUMS.txt. The installer's SHA-256 dc7c7758d5ab76819c0e1a65667ac8ee7df64373734535be8f36fa5537ea1313 matches the list (zip 47503c1a…ff1a, not tested). Authenticode: NotSigned.
 - Install test on this PC: PASS with 34 checks at the first attempt (15:54), version 1.0.0-rc.3+df548d5. This includes the D-059 step: with AxisCAD open, the silent uninstall and silent setup each exited with code 1, and nothing was removed. Afterwards: no AxisCAD running, nothing installed, the Recovery folder empty, Preferences.json restored.
 
+### rc.3 published; code signing policy ready for SignPath (2026-12-20)
+- The user replaced the draft's notes with the release notes written for downloaders (unsigned-build warnings, the SHA-256 check, features, what is new, not supported, before 1.0) and published "AxisCAD 1.0.0-rc.3" as a pre-release.
+- The public API (no sign-in) shows the release as published and a pre-release, with all three files. GitHub's own digests match: the installer dc7c7758…ea1313 and the zip 47503c1a…ff1a.
+- An anonymous download of the installer from the release page broke off after about 20 minutes at 50.1 MB of 68.3 MB. Resumed, it arrived complete (68,333,449 bytes) with SHA-256 dc7c7758…ea1313, matching SHA256SUMS.txt and the installer tested above. Drafts are not visible without signing in, so whether the rc.2 draft was deleted was not checked.
+- Two outdated changelog lines were corrected on main after the tag: the licence item, and the Narrator limitation.
+- SignPath's conditions (signpath.org/terms, read 2026-12-20) ask for team roles with links to the members. CODE_SIGNING_POLICY.md now uses their role names (Authors, Reviewers, Approvers) and links the maintainer's GitHub account, azhar0305-glitch. The application form at signpath.org/apply loads in the browser and could not be read by fetching it. Applying and turning on two-factor sign-in are the maintainer's steps.
+
 ### Remaining for the M6 gate
 - Narrator by ear: done 2026-12-19 (above), for the main window, the drawing and Layer colour.
 - Physical 100-mm print check (carried over from M5; needs the user and a printer).
