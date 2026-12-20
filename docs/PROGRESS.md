@@ -1306,7 +1306,17 @@ The user asked for the window to look like a commercial CAD product's. Copying i
 - The local install test script now stops its own AxisCAD if it does not close, before its cleanup uninstall.
 - Release: the draft GitHub release for tag v1.0.0-rc.2 was built from 237a0eb, without this fix.
 
+### Release candidate 1.0.0-rc.3 (2026-12-20)
+- Requested: "push it and release it as rc.3". rc.3 was chosen instead of moving the pushed rc.2 tag. The version is now 1.0.0-rc.3 (Directory.Build.props, README, user guide, installer comment, release workflow examples), and the changelog's "Unreleased" section became the rc.3 section. The file and DXF code (src/AxisCAD.IO.Native, IO.Dxf, Model) is unchanged since f86b381, the rc.2 version commit (git diff), so the drawing file format is the same as rc.2. The locked restore still passes. Build clean; full suite 1,012 tests, 1,011 passed, 1 skipped. Committed as 646fd18.
+- Packages from the clean tree at 646fd18:
+  - First attempt: the smoke test opened AxisCAD (PASS), but the script stopped because the user's preferences or recovery folder had changed during the test ("UserFilesUntouched: False"). No AxisCAD was running and no file had changed in the past hour, so the cause was not found.
+  - The only leftover was an empty session folder in the user's Recovery folder, from 12:31. The mutex trial made it: that trial started AxisCAD without private settings and stopped it forcibly. It was removed, being empty.
+  - The rerun passed: startup 4,338 ms, user files untouched. SHA-256: setup e8b4ff23a43548fe8f5b78629d643904cab6fb90a4430665e9eea1d71a5a68d6, zip aad747632ccf109f71bae0612f5f475841bbcf1d7c4667c4aab4a6c0e7415af1. Unsigned.
+- Install test on this PC: PASS, 34 checks, version 1.0.0-rc.3+646fd18. The script now takes the expected version as a parameter and has a new step. With the sample open in AxisCAD, the silent uninstall and the silent setup each exited with code 1; the program and uninstaller stayed installed, and AxisCAD kept running. Afterwards AxisCAD closed normally and the silent uninstall removed everything, as before.
+- Fixed in this log: the D-059 entry above had replaced the "Remaining for the M6 gate" heading by mistake; the heading is restored below.
+
+### Remaining for the M6 gate
 - Narrator by ear: done 2026-12-19 (above), for the main window, the drawing and Layer colour.
 - Physical 100-mm print check (carried over from M5; needs the user and a printer).
-- User decisions: the licence, and CI on a hosted runner (which needs a push).
+- User decisions: the licence (MIT, D-058) and CI on a hosted runner (GitHub Actions, passing since 2026-12-20) are done.
 - Decided 2026-12-18: per-object and ByBlock linetype/lineweight (LAY-02) and right-to-left/Dhivehi text (ANN-01) are left out of Release 1 (D-033).
