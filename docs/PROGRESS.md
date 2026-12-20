@@ -1315,6 +1315,12 @@ The user asked for the window to look like a commercial CAD product's. Copying i
 - Install test on this PC: PASS, 34 checks, version 1.0.0-rc.3+646fd18. The script now takes the expected version as a parameter and has a new step. With the sample open in AxisCAD, the silent uninstall and the silent setup each exited with code 1; the program and uninstaller stayed installed, and AxisCAD kept running. Afterwards AxisCAD closed normally and the silent uninstall removed everything, as before.
 - Fixed in this log: the D-059 entry above had replaced the "Remaining for the M6 gate" heading by mistake; the heading is restored below.
 
+### Tag v1.0.0-rc.3 and the GitHub-built installer (2026-12-20)
+- The three commits above were pushed as public commits 7189ba6, edec449 and df548d5 (no-reply author; the tree equals main's). CI run 50612169302 on df548d5: both jobs passed.
+- A lightweight tag, v1.0.0-rc.3, on df548d5 was pushed on its own. Release run 50612480768 passed every step and created the draft pre-release "AxisCAD 1.0.0-rc.3" (installer, zip, SHA256SUMS.txt). It is not public until the maintainer publishes it. The rc.2 draft is left for the maintainer to delete.
+- The user downloaded GitHub's installer and SHA256SUMS.txt. The installer's SHA-256 dc7c7758d5ab76819c0e1a65667ac8ee7df64373734535be8f36fa5537ea1313 matches the list (zip 47503c1a…ff1a, not tested). Authenticode: NotSigned.
+- Install test on this PC: PASS with 34 checks at the first attempt (15:54), version 1.0.0-rc.3+df548d5. This includes the D-059 step: with AxisCAD open, the silent uninstall and silent setup each exited with code 1, and nothing was removed. Afterwards: no AxisCAD running, nothing installed, the Recovery folder empty, Preferences.json restored.
+
 ### Remaining for the M6 gate
 - Narrator by ear: done 2026-12-19 (above), for the main window, the drawing and Layer colour.
 - Physical 100-mm print check (carried over from M5; needs the user and a printer).
