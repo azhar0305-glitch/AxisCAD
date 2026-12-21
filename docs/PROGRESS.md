@@ -1397,6 +1397,13 @@ The user asked for the window to look like a commercial CAD product's. Copying i
   - Narrator on the new windows; the light theme.
 - Limits, as recorded in the decisions: dimension breaks are fixed points (run DIMBREAK again after changes); copies of grouped objects are not grouped; RECOVER cannot read files that are not valid JSON; AUDIT normally finds nothing in an open drawing, because every commit is validated.
 
+### Release candidate 1.0.0-rc.4 (2026-12-21)
+- Requested: "rebuild the installers and release it as rc.4". The version is now 1.0.0-rc.4 (Directory.Build.props, README, user guide, installer comment, release workflow examples), and the changelog's "Unreleased" section became the rc.4 section. Unlike rc.3, the file format changed: drawings with groups or dimension breaks are saved as schema 14, which rc.3 cannot open (stated in the changelog). The locked restore passes. Build clean; full suite 1,076 tests, 1,075 passed, 1 skipped. Version commit 3e99fc2.
+- Packages from the clean tree at 3e99fc2:
+  - The first attempt stopped before building: an AxisCAD the user had started from artifacts\publish held its files. It was not stopped; the user closed it.
+  - The rerun passed the smoke test: startup 4,362 ms, user files untouched. SHA-256: setup e1e6b2356e3e8a438efcbe993b5e045077db006d588c629b6136deea4e3a1a9a, zip 4ebc6c62b3fac347e875ffcc5a038bb1dcf7f0d8ffc81843fb2a1d816d607368. Unsigned.
+- Install test on this PC: not run. The script stopped before doing anything because AxisCAD is already installed for the user (C:\Users\<user>\AppData\Local\Programs\AxisCAD), and it does not touch an existing installation. Preferences.json was restored from its backup. The Windows Sandbox test still cannot install unsigned builds (Smart App Control, see 2026-12-18).
+
 ### Remaining for the M6 gate
 - Narrator by ear: done 2026-12-19 (above), for the main window, the drawing and Layer colour.
 - Physical 100-mm print check (carried over from M5; needs the user and a printer).
