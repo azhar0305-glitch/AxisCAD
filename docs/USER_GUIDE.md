@@ -1,4 +1,4 @@
-# AxisCAD user guide (1.0.0-rc.3)
+# AxisCAD user guide (1.0.0-rc.4)
 
 AxisCAD is a 2D drafting program for Windows. You can use it for floor plans, site and subdivision layouts, and general line drawings, in metric or imperial units. It works completely offline. It sends nothing over the internet and has no telemetry.
 

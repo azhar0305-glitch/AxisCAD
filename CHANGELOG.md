@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased (after rc.3)
+## 1.0.0-rc.4 — 2026-12-21 (release candidate, unsigned)
+
+Fourth release candidate. It contains everything in rc.3 plus the sections below. Drawings that use object groups or dimension breaks are saved in format version 14, which rc.3 and earlier cannot open; other drawings open in rc.3 as before. The open release items at the end still apply.
 
 ### Display
 - Crosshair size and colour can be set and are remembered: CURSORSIZE (1 to 100 percent of the drawing area; 100 runs edge to edge, as before) and CURSORCOLOR (#RRGGBB or R,G,B, or T for the theme's colour).
