@@ -33,7 +33,7 @@ public sealed class AuditCommand : CadCommand
 
         if (!report.Changed)
         {
-            Context.Info($"Checked {state.Entities.Count:N0} objects, {state.Layers.Count} layers and {state.Blocks.Count} blocks: no errors found.");
+            Context.Info($"Checked {Plural(state.Entities.Count, "object")}, {Plural(state.Layers.Count, "layer")} and {Plural(state.Blocks.Count, "block")}: no errors found.");
             Finish();
             return;
         }
@@ -57,6 +57,8 @@ public sealed class AuditCommand : CadCommand
 
         _report = report;
     }
+
+    private static string Plural(int n, string word) => $"{n:N0} {word}{(n == 1 ? "" : "s")}";
 
     private static bool IsFarAway(Bounds2 b) =>
         !b.IsEmpty && Math.Max(Math.Max(Math.Abs(b.MinX), Math.Abs(b.MaxX)), Math.Max(Math.Abs(b.MinY), Math.Abs(b.MaxY))) > FarAway;

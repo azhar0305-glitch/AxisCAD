@@ -108,6 +108,15 @@ public sealed class WriteBlockAndAuditTests
         Assert.True(e.IsIdle);
         Assert.Equal(undo, doc.UndoCount);
         Assert.Contains(e.History, m => m.Text.StartsWith("1 object is more than", StringComparison.Ordinal));
-        Assert.Contains(e.History, m => m.Text.StartsWith("Checked 2 objects, 1 layers and 0 blocks: no errors found.", StringComparison.Ordinal));
+        Assert.Contains(e.History, m => m.Text.StartsWith("Checked 2 objects, 1 layer and 0 blocks: no errors found.", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void Audit_uses_the_singular_for_one_object()
+    {
+        var (e, _, _) = Drawing();
+        Type(e, "LINE", "0,0", "10,0", "");
+        Type(e, "AUDIT");
+        Assert.Contains(e.History, m => m.Text == "Checked 1 object, 1 layer and 0 blocks: no errors found.");
     }
 }

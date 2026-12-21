@@ -3,6 +3,7 @@
 ## Unreleased
 
 - The RECOVER report says "1 object was kept" instead of "1 objects were kept"; the status line after it follows the same rule.
+- AUDIT counts correctly in words too: "Checked 1 object, 1 layer and 0 blocks". So does the message after opening a drawing: "Opened plan.axcad (1 object)."
 - Long lines in the RECOVER, DXF and PDF report windows wrap instead of running past the edge.
 
 ## 1.0.0-rc.4 — 2026-12-21 (release candidate, unsigned)

@@ -1423,6 +1423,9 @@ The user asked for the window to look like a commercial CAD product's. Copying i
 - The heading and the status line now use the singular for one object ("1 object was kept"); the wording moved to RecoverText, with 6 test cases.
 - The report box wraps long lines and no longer scrolls sideways. The DXF import, DXF export and PDF import reports use the same window, so they wrap too; none of them relies on aligned columns.
 - Evidence: Debug build with 0 warnings; full suite 1,082 total, 1,081 passed, 1 skipped, 0 failed. UI Automation run in the Debug app: RESULT PASS, 10 checks, 52 s (RECOVER with one and with two objects kept, and a DXF import report). The DXF export and PDF import reports were not opened in this run.
+- AUDIT's "Checked 1 objects, 1 layers" had the same flaw and is fixed the same way. It appeared on every sound drawing with a single layer, and an existing test had expected the wrong wording; that test was corrected and one for a single object added. Full suite afterwards: 1,083 total, 1,082 passed, 1 skipped, 0 failed, 0 warnings.
+- The status message after opening a drawing ("Opened part.axcad (1 object).") had the same flaw and is fixed.
+- Both were checked in the running Debug app through UI Automation: RESULT PASS, 3 checks (AUDIT with one object; opening files with one and with two objects). The opened message has no automated test in the suite.
 - Not in the rc.4 packages; listed under "Unreleased" in CHANGELOG.md.
 
 ### Remaining for the M6 gate

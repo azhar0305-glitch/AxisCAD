@@ -786,7 +786,7 @@ public partial class MainWindow : Window
             var loaded = NativeFormat.Load(path);
             var state = LoadReferences(loaded.State, Path.GetDirectoryName(Path.GetFullPath(path)));
             OpenSession(new CadDocument(loaded.DocumentId, state), Path.GetFullPath(path));
-            StatusMessage.Text = $"Opened {Path.GetFileName(path)} ({loaded.State.Entities.Count} objects).";
+            StatusMessage.Text = $"Opened {Path.GetFileName(path)} ({loaded.State.Entities.Count:N0} object{(loaded.State.Entities.Count == 1 ? "" : "s")}).";
             RememberRecent(path);
         }
         catch (Exception ex) when (ex is NativeFormatException or IOException or UnauthorizedAccessException)
