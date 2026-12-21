@@ -1404,6 +1404,21 @@ The user asked for the window to look like a commercial CAD product's. Copying i
   - The rerun passed the smoke test: startup 4,362 ms, user files untouched. SHA-256: setup e1e6b2356e3e8a438efcbe993b5e045077db006d588c629b6136deea4e3a1a9a, zip 4ebc6c62b3fac347e875ffcc5a038bb1dcf7f0d8ffc81843fb2a1d816d607368. Unsigned.
 - Install test on this PC: not run. The script stopped before doing anything because AxisCAD is already installed for the user (C:\Users\<user>\AppData\Local\Programs\AxisCAD), and it does not touch an existing installation. Preferences.json was restored from its backup. The Windows Sandbox test still cannot install unsigned builds (Smart App Control, see 2026-12-18).
 
+### Tag v1.0.0-rc.4 and the GitHub-built installer (2026-12-21)
+- The rc.4 commits were pushed as public commits 1b83973 and 19d2afe (no-reply author; the tree equals main's). CI run 50722315118 on 19d2afe: both jobs passed.
+- A lightweight tag, v1.0.0-rc.4, on 19d2afe was pushed on its own. Release run 50722630600 passed every step and created the draft pre-release "AxisCAD 1.0.0-rc.4" (installer, zip, SHA256SUMS.txt). It is not public until the maintainer publishes it.
+- The user downloaded GitHub's installer and SHA256SUMS.txt. The installer's SHA-256 3b342f1c1e63aa9e301f427bcdef6a3f11a07d332832714ed2d519add9b876ca matches the list (zip 7c9be242…d66d58, not tested). Authenticode: NotSigned.
+- Install test on this PC (09:40): PASS with 34 checks at the first attempt, version 1.0.0-rc.4+19d2afe. The user had approved removing the installed rc.3 for the test, but it was already gone when the test began, together with its preferences and recovery folder, so upgrading over an installed rc.3 was not tested.
+- With the user's approval, rc.4 was then installed for them from the same installer (default choices: the .axcad association, no desktop shortcut). The preferences file the test had created was removed first.
+
+### Clipboard, WBLOCK and RECOVER in the running program (2026-12-21)
+- These had automated tests only. They were checked in the installed rc.4 (1.0.0-rc.4+19d2afe) through UI Automation, with private preferences and recovery folders: RESULT PASS, 19 checks, 57 s.
+  - Clipboard: Ctrl+C puts AxisCAD objects on the Windows clipboard; Ctrl+V pastes them at a typed point and one Ctrl+Z undoes it; Ctrl+X then Ctrl+Shift+V puts them back at exactly the same coordinates; pasting into a second AxisCAD process works; ordinary text on the clipboard is refused with a message.
+  - WBLOCK: the save window writes a file holding the two objects with the right geometry; cancelling the window writes nothing.
+  - RECOVER: a file with a zero-radius circle is reported, its line is kept and it opens in a new tab; the damaged file is unchanged; a truncated file is refused.
+- The first run reported two failures, both after Ctrl+V. The script was at fault: the original objects stay selected after a paste, and the properties panel shows the drawing's object count only when nothing is selected. The script now clears the selection before counting; the program was not changed.
+- Two wording and layout flaws seen in the RECOVER report, not fixed: it says "1 objects were kept", and its last line runs past the edge of the box, so it has to be scrolled sideways to read "is not changed".
+
 ### Remaining for the M6 gate
 - Narrator by ear: done 2026-12-19 (above), for the main window, the drawing and Layer colour.
 - Physical 100-mm print check (carried over from M5; needs the user and a printer).
