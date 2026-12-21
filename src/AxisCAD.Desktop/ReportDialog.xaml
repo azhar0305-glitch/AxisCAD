@@ -18,8 +18,8 @@
       <Button x:Name="AcceptButton" IsDefault="True" MinWidth="96" Margin="0,0,8,0" Click="OnAccept" />
       <Button Content="Cancel" IsCancel="True" MinWidth="80" />
     </StackPanel>
-    <TextBox x:Name="ReportBox" IsReadOnly="True" TextWrapping="NoWrap" FontFamily="Consolas"
-             VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+    <TextBox x:Name="ReportBox" IsReadOnly="True" TextWrapping="Wrap" FontFamily="Consolas"
+             VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
              Background="{DynamicResource CanvasBrush}" Foreground="{DynamicResource TextBrush}"
              AutomationProperties.Name="Conversion report" />
   </DockPanel>

@@ -86,9 +86,7 @@ public partial class MainWindow
 
         var state = recovered.Drawing.State;
         var problems = recovered.Problems;
-        var heading = problems.Count == 0
-            ? $"{name} has no errors: it opens normally."
-            : $"{problems.Count} problem{(problems.Count == 1 ? " was" : "s were")} found in {name}. {state.Entities.Count:N0} objects were kept.";
+        var heading = RecoverText.Heading(name, problems.Count, state.Entities.Count);
         var text = problems.Count == 0 ? "Nothing needed repair." : string.Join(Environment.NewLine, problems);
         var report = new ReportDialog("Recover drawing", heading, text + Environment.NewLine + Environment.NewLine
             + "The recovered drawing opens in a new tab. Save As stores it; the damaged file is not changed.", "Open drawing") { Owner = this };
@@ -102,6 +100,6 @@ public partial class MainWindow
         session.UntitledName = $"{Path.GetFileNameWithoutExtension(path)} (recovered)";
         RebuildTabs();
         RefreshTitle();
-        SetStatus($"Recovered {name}: {state.Entities.Count:N0} objects, {problems.Count} problem{(problems.Count == 1 ? "" : "s")} repaired. Save As stores it.");
+        SetStatus(RecoverText.Status(name, problems.Count, state.Entities.Count));
     }
 }

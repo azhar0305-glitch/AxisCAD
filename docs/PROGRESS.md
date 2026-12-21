@@ -1417,7 +1417,13 @@ The user asked for the window to look like a commercial CAD product's. Copying i
   - WBLOCK: the save window writes a file holding the two objects with the right geometry; cancelling the window writes nothing.
   - RECOVER: a file with a zero-radius circle is reported, its line is kept and it opens in a new tab; the damaged file is unchanged; a truncated file is refused.
 - The first run reported two failures, both after Ctrl+V. The script was at fault: the original objects stay selected after a paste, and the properties panel shows the drawing's object count only when nothing is selected. The script now clears the selection before counting; the program was not changed.
-- Two wording and layout flaws seen in the RECOVER report, not fixed: it says "1 objects were kept", and its last line runs past the edge of the box, so it has to be scrolled sideways to read "is not changed".
+- Two wording and layout flaws seen in the RECOVER report, not fixed in rc.4 (fixed afterwards, below): it says "1 objects were kept", and its last line runs past the edge of the box, so it has to be scrolled sideways to read "is not changed".
+
+### RECOVER report wording and wrapping (2026-12-21, after rc.4)
+- The heading and the status line now use the singular for one object ("1 object was kept"); the wording moved to RecoverText, with 6 test cases.
+- The report box wraps long lines and no longer scrolls sideways. The DXF import, DXF export and PDF import reports use the same window, so they wrap too; none of them relies on aligned columns.
+- Evidence: Debug build with 0 warnings; full suite 1,082 total, 1,081 passed, 1 skipped, 0 failed. UI Automation run in the Debug app: RESULT PASS, 10 checks, 52 s (RECOVER with one and with two objects kept, and a DXF import report). The DXF export and PDF import reports were not opened in this run.
+- Not in the rc.4 packages; listed under "Unreleased" in CHANGELOG.md.
 
 ### Remaining for the M6 gate
 - Narrator by ear: done 2026-12-19 (above), for the main window, the drawing and Layer colour.

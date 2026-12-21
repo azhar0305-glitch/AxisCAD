@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- The RECOVER report says "1 object was kept" instead of "1 objects were kept"; the status line after it follows the same rule.
+- Long lines in the RECOVER, DXF and PDF report windows wrap instead of running past the edge.
+
 ## 1.0.0-rc.4 — 2026-12-21 (release candidate, unsigned)
 
 Fourth release candidate. It contains everything in rc.3 plus the sections below. Drawings that use object groups or dimension breaks are saved in format version 14, which rc.3 and earlier cannot open; other drawings open in rc.3 as before. The open release items at the end still apply.
