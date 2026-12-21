@@ -1428,6 +1428,19 @@ The user asked for the window to look like a commercial CAD product's. Copying i
 - Both were checked in the running Debug app through UI Automation: RESULT PASS, 3 checks (AUDIT with one object; opening files with one and with two objects). The opened message has no automated test in the suite.
 - Not in the rc.4 packages; listed under "Unreleased" in CHANGELOG.md.
 
+### Release candidate 1.0.0-rc.5 (2026-12-21)
+- Requested: "rebuild the installers and release it as rc.5". The version is now 1.0.0-rc.5 (Directory.Build.props, README, user guide, installer comment, release workflow examples), and the changelog's "Unreleased" section became the rc.5 section. The only changes since rc.4 are the message and report-window corrections above.
+- Full suite (Debug): 1,083 total, 1,082 passed, 1 skipped, 0 failed, 0 warnings.
+- Packages built on this PC with scripts/package.ps1 from a clean tree: smoke test PASS (startup 6,315 ms, user files untouched). SHA-256: setup 3ea4caa38d3ce9b3f681a355a805c78b34af98bf511c649a8f6690e056698e28, zip 384544ae0ee0cb702923088b7a50d982c02a984cf7a15f6298b15c9fc70fd6c4. Unsigned. This local build was not install-tested.
+- Pushed as public commit bcec307 (no-reply author; the tree equals main's). CI run 50806112940 on it: both jobs passed. Only then was the lightweight tag v1.0.0-rc.5 pushed, on its own. Release run 50806627419 passed every step, including "Create draft release". The draft is not public until the maintainer publishes it.
+- The user downloaded GitHub's installer and SHA256SUMS.txt. The installer's SHA-256 aa5c08dbf945ad5dd5277404a7ee766b655255132a82c4ff8afd049e50ba6567 matches the list (zip 180aa829…ace555a6, not tested). Authenticode: NotSigned.
+- Upgrade test on this PC (18:54, 53 s), with the user's approval: GitHub's rc.5 installed silently over the installed rc.4, without task options. 25 of 26 checks passed in the run; the other one, "one entry in Apps", failed because the script counted a single entry wrongly. Read directly afterwards, there is exactly one entry, AxisCAD 1.0.0-rc.5. The script was corrected; the upgrade was not repeated.
+  - Setup refused while rc.4 was open and left it unchanged. After the upgrade: version 1.0.0-rc.5+bcec307, same folder, one uninstaller, every AxisCAD file is the new version, and the installed file names are those of the package plus the uninstaller's two, so nothing is left over from rc.4.
+  - Kept: the .axcad association, the choice of no desktop shortcut, the preferences file (a test one; the user had none, and it was removed afterwards), the recovery folder and the drawing file.
+  - rc.5 opened a drawing copied from rc.4's samples through the association (19 objects, inches) and plotted it to a vector PDF.
+  - Not covered: an upgrade through the setup window rather than silently, an upgrade from rc.3 (the last public release), and a clean install or uninstall of rc.5. The installer script is unchanged since rc.4, whose install and uninstall were tested, except for the version in a comment.
+- rc.5 stays installed for the user.
+
 ### Remaining for the M6 gate
 - Narrator by ear: done 2026-12-19 (above), for the main window, the drawing and Layer colour.
 - Physical 100-mm print check (carried over from M5; needs the user and a printer).
