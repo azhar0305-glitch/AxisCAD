@@ -2,7 +2,7 @@
 
 AxisCAD is an original 2D drafting application for Windows (x64), built with .NET 10, WPF and SkiaSharp. It handles architectural plans, land subdivision layouts and general line drawings, in metric and imperial units. It works fully offline and has no telemetry. "AxisCAD" is a working name: no trademark clearance has been done.
 
-**Status:** release candidate 1.0.0-rc.4, unsigned. See [CHANGELOG.md](CHANGELOG.md) for what is included and the open release items, and [docs/PROGRESS.md](docs/PROGRESS.md) for test evidence per milestone.
+**Status:** release candidate 1.0.0-rc.5, unsigned. See [CHANGELOG.md](CHANGELOG.md) for what is included and the open release items, and [docs/PROGRESS.md](docs/PROGRESS.md) for test evidence per milestone.
 
 **Licence:** [MIT](LICENSE). Third-party components are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), with full texts in [licenses/](licenses/).
 

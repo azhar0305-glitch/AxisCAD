@@ -1,4 +1,4 @@
-# Release packages from a version tag, for example v1.0.0-rc.4 (D-058).
+# Release packages from a version tag, for example v1.0.0-rc.5 (D-058).
 # Builds the installer and zip with scripts/package.ps1 on a clean checkout and attaches them to a DRAFT GitHub
 # release: nothing is published until the maintainer reviews and publishes the draft by hand.
 # Code signing through SignPath is added here once SignPath Foundation accepts the project (CODE_SIGNING_POLICY.md);
@@ -58,6 +58,6 @@ jobs:
           $tag = $env:GITHUB_REF_NAME
           $arguments = @('release', 'create', $tag) + @(Get-ChildItem artifacts/release -File | ForEach-Object { $_.FullName })
           $arguments += @('--draft', '--title', "AxisCAD $($tag.TrimStart('v'))", '--notes', "Unsigned build from $env:GITHUB_SHA. See CHANGELOG.md.")
-          if ($tag -like '*-*') { $arguments += '--prerelease' }   # release candidates such as v1.0.0-rc.4
+          if ($tag -like '*-*') { $arguments += '--prerelease' }   # release candidates such as v1.0.0-rc.5
           & gh @arguments
           if ($LASTEXITCODE -ne 0) { throw "gh release create failed with exit code $LASTEXITCODE." }
