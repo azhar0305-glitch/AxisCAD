@@ -1438,7 +1438,7 @@ The user asked for the window to look like a commercial CAD product's. Copying i
   - Setup refused while rc.4 was open and left it unchanged. After the upgrade: version 1.0.0-rc.5+bcec307, same folder, one uninstaller, every AxisCAD file is the new version, and the installed file names are those of the package plus the uninstaller's two, so nothing is left over from rc.4.
   - Kept: the .axcad association, the choice of no desktop shortcut, the preferences file (a test one; the user had none, and it was removed afterwards), the recovery folder and the drawing file.
   - rc.5 opened a drawing copied from rc.4's samples through the association (19 objects, inches) and plotted it to a vector PDF.
-  - Not covered: an upgrade through the setup window rather than silently, an upgrade from rc.3 (the last public release; tested below), and a clean install or uninstall of rc.5. The installer script is unchanged since rc.4, whose install and uninstall were tested, except for the version in a comment.
+  - Not covered: an upgrade through the setup window rather than silently, an upgrade from rc.3 (the last public release; tested below), and a clean install or uninstall of rc.5 (both tested below). The installer script is unchanged since rc.4, whose install and uninstall were tested, except for the version in a comment.
 - rc.5 stays installed for the user.
 - Upgrade from rc.3 to rc.5 on this PC (23:40, 76 s), at the user's request: PASS, 34 checks. rc.3 came from the public release page (setup SHA-256 dc7c7758d5ab76819c0e1a65667ac8ee7df64373734535be8f36fa5537ea1313, as listed there) and was installed fresh with the default choices; GitHub's rc.5 then went over it silently.
   - rc.3 itself showed the properties panel, added a line to a drawing and saved it. After the upgrade the preferences file was unchanged and the panel still shown, and rc.5 opened the drawing with all 20 objects and plotted it to a vector PDF.
@@ -1452,6 +1452,12 @@ The user asked for the window to look like a commercial CAD product's. Copying i
   - Afterwards: version 1.0.0-rc.5+bcec307, one entry in Apps, no files left over from rc.3, and still no association or desktop shortcut, as chosen before.
   - The association was then turned back on with a silent rc.5 run (/TASKS="associate"), as the user had it, and the user's preferences file was restored unchanged. rc.5 is installed.
   - Earlier runs of the same test that morning: two stopped at the Cancel button (the script looked for UI Automation buttons; one of these runs also used the unedited script by mistake) and one had 4 failed checks, all script mistakes (an empty list read as "no page", a text the check list does not expose, and two miscounted Apps entries); a direct reading showed one entry. Each run put rc.5, the association and the preferences back.
+- Clean install and uninstall of GitHub's rc.5 on this PC (2026-12-22 20:55, 36 s), at the user's request: PASS, 34 checks, with the same script as for rc.4. The installed rc.5 was uninstalled silently first (exit 0, folder removed).
+  - Install with the .axcad association: version 1.0.0-rc.5+bcec307, licence texts, LICENSE and PRIVACY.md, samples, Start menu shortcut, open command and Apps entry for the current user only.
+  - A sample opened through the association (window after 2.2 s; 19 objects, inches, Parametric tab) and plotted to a vector PDF. Silent setup and uninstall both refused while it was open.
+  - Silent uninstall removed the program, shortcut, association and Apps entry, and kept the drawing, the PDF, the preferences and the recovery folder.
+  - Afterwards rc.5 was installed again for the user with the association (/TASKS="associate"): one Apps entry, no desktop shortcut, preferences unchanged.
+  - Not run for rc.5: the uninstall window's questions about removing preferences and recovery data (tested for earlier versions in the Sandbox; the installer script is unchanged).
 
 ### Remaining for the M6 gate
 - Narrator by ear: done 2026-12-19 (above), for the main window, the drawing and Layer colour.
