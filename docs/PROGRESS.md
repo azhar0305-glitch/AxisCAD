@@ -1457,7 +1457,14 @@ The user asked for the window to look like a commercial CAD product's. Copying i
   - A sample opened through the association (window after 2.2 s; 19 objects, inches, Parametric tab) and plotted to a vector PDF. Silent setup and uninstall both refused while it was open.
   - Silent uninstall removed the program, shortcut, association and Apps entry, and kept the drawing, the PDF, the preferences and the recovery folder.
   - Afterwards rc.5 was installed again for the user with the association (/TASKS="associate"): one Apps entry, no desktop shortcut, preferences unchanged.
-  - Not run for rc.5: the uninstall window's questions about removing preferences and recovery data (tested for earlier versions in the Sandbox; the installer script is unchanged).
+  - The uninstall window's questions were tested afterwards (below).
+- Uninstall window questions on GitHub's rc.5, on this PC (2026-12-22 23:12, 40 s), at the user's request: PASS, 22 checks. Both data folders (the user's preferences file; the log and an empty recovery folder) were copied first and put back byte for byte at the end; rc.5 was then installed again with the association. Buttons were pressed by posting BM_CLICK to them.
+  - A: "No" to "Are you sure you want to completely remove AxisCAD and all of its components?" closed the uninstaller; AxisCAD stayed installed.
+  - B: "Yes", then "No" to both questions. The preferences question names %APPDATA%\AxisCAD and the recovery question %LOCALAPPDATA%\AxisCAD; both say drawings are not stored there, and the recovery one warns that recovery copies can hold unsaved work. "AxisCAD was successfully removed" followed. Program and Apps entry removed; both folders kept.
+  - C: after a silent reinstall, "Yes" to everything removed the program, the Apps entry and both folders.
+  - The questions open inside the uninstall progress window, and the uninstaller runs as _unins.tmp from a folder in %TEMP%. Two earlier runs missed them because the script looked only at top-level windows and at other process names; one of them left an uninstaller waiting at its first question, which was stopped by its process id with nothing removed. In the first of those runs the "successfully removed" message appeared about a minute after "Yes" without the script answering the questions; that run is not explained (the questions may have been answered by hand), and the passing run shows them within 2 s.
+  - Inno Setup leaves an is-…-uninstall.tmp folder in %TEMP% after an uninstall (with a _unins-done.tmp marker); the two left by these runs were deleted.
+  - Not checked: which button has keyboard focus on each question (the Sandbox test of 2026-12-18 found No).
 
 ### Remaining for the M6 gate
 - Narrator by ear: done 2026-12-19 (above), for the main window, the drawing and Layer colour.
