@@ -1438,8 +1438,14 @@ The user asked for the window to look like a commercial CAD product's. Copying i
   - Setup refused while rc.4 was open and left it unchanged. After the upgrade: version 1.0.0-rc.5+bcec307, same folder, one uninstaller, every AxisCAD file is the new version, and the installed file names are those of the package plus the uninstaller's two, so nothing is left over from rc.4.
   - Kept: the .axcad association, the choice of no desktop shortcut, the preferences file (a test one; the user had none, and it was removed afterwards), the recovery folder and the drawing file.
   - rc.5 opened a drawing copied from rc.4's samples through the association (19 objects, inches) and plotted it to a vector PDF.
-  - Not covered: an upgrade through the setup window rather than silently, an upgrade from rc.3 (the last public release), and a clean install or uninstall of rc.5. The installer script is unchanged since rc.4, whose install and uninstall were tested, except for the version in a comment.
+  - Not covered: an upgrade through the setup window rather than silently, an upgrade from rc.3 (the last public release; tested below), and a clean install or uninstall of rc.5. The installer script is unchanged since rc.4, whose install and uninstall were tested, except for the version in a comment.
 - rc.5 stays installed for the user.
+- Upgrade from rc.3 to rc.5 on this PC (23:40, 76 s), at the user's request: PASS, 34 checks. rc.3 came from the public release page (setup SHA-256 dc7c7758d5ab76819c0e1a65667ac8ee7df64373734535be8f36fa5537ea1313, as listed there) and was installed fresh with the default choices; GitHub's rc.5 then went over it silently.
+  - rc.3 itself showed the properties panel, added a line to a drawing and saved it. After the upgrade the preferences file was unchanged and the panel still shown, and rc.5 opened the drawing with all 20 objects and plotted it to a vector PDF.
+  - Setup refused while rc.3 was open. Afterwards: one entry in Apps, same folder, no files left over from rc.3, the .axcad association and the choice of no desktop shortcut kept.
+  - A first attempt at 18:58 stopped before the upgrade, because a copy of AxisCAD was opened from Windows Explorer while rc.3 was being installed; rc.3 stayed installed until the second run. The program was not at fault.
+  - The user's preferences file was set aside during the test and restored unchanged. rc.5 is installed again.
+  - Still not covered: an upgrade by clicking through the setup window.
 
 ### Remaining for the M6 gate
 - Narrator by ear: done 2026-12-19 (above), for the main window, the drawing and Layer colour.
