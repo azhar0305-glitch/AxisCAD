@@ -1445,7 +1445,13 @@ The user asked for the window to look like a commercial CAD product's. Copying i
   - Setup refused while rc.3 was open. Afterwards: one entry in Apps, same folder, no files left over from rc.3, the .axcad association and the choice of no desktop shortcut kept.
   - A first attempt at 18:58 stopped before the upgrade, because a copy of AxisCAD was opened from Windows Explorer while rc.3 was being installed; rc.3 stayed installed until the second run. The program was not at fault.
   - The user's preferences file was set aside during the test and restored unchanged. rc.5 is installed again.
-  - Still not covered: an upgrade by clicking through the setup window.
+  - Still not covered: an upgrade by clicking through the setup window (tested below).
+- Upgrade from rc.3 to rc.5 through the setup window (2026-12-22 13:57, 40 s), at the user's request: PASS, 19 checks. rc.3 from the public release was installed silently with the .axcad association turned off, so that the window had an earlier choice to keep. Setup was driven by posting a click message (BM_CLICK) to its buttons: they show in UI Automation as panes without patterns, and no keys or mouse input were sent.
+  - With rc.3 open, setup showed "Setup has detected that AxisCAD is currently running. … click OK to continue, or Cancel to exit." Cancel closed setup and left rc.3 unchanged and open. The OK path (close AxisCAD, then OK) was not tried.
+  - With rc.3 closed, the pages were: Select Additional Tasks, Ready to Install, Installing, Completing; no folder question. The choices page showed both boxes unticked (read from the screenshot; the check list does not expose its ticks), so the earlier choice was kept over the default. The last page had "Start AxisCAD" ticked, and Finish started the installed rc.5.
+  - Afterwards: version 1.0.0-rc.5+bcec307, one entry in Apps, no files left over from rc.3, and still no association or desktop shortcut, as chosen before.
+  - The association was then turned back on with a silent rc.5 run (/TASKS="associate"), as the user had it, and the user's preferences file was restored unchanged. rc.5 is installed.
+  - Earlier runs of the same test that morning: two stopped at the Cancel button (the script looked for UI Automation buttons; one of these runs also used the unedited script by mistake) and one had 4 failed checks, all script mistakes (an empty list read as "no page", a text the check list does not expose, and two miscounted Apps entries); a direct reading showed one entry. Each run put rc.5, the association and the preferences back.
 
 ### Remaining for the M6 gate
 - Narrator by ear: done 2026-12-19 (above), for the main window, the drawing and Layer colour.
