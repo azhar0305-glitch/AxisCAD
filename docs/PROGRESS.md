@@ -1466,6 +1466,12 @@ The user asked for the window to look like a commercial CAD product's. Copying i
   - Inno Setup leaves an is-…-uninstall.tmp folder in %TEMP% after an uninstall (with a _unins-done.tmp marker); the two left by these runs were deleted.
   - Not checked: which button has keyboard focus on each question (the Sandbox test of 2026-12-18 found No).
 
+### rc.5 published (2026-12-22)
+- The maintainer published "AxisCAD 1.0.0-rc.5" as a pre-release at 19:11 UTC. Several earlier attempts that day had not gone through: from outside the account the release stayed a draft (the public API and Releases page listed only rc.3 and the download links answered 404).
+- Checked from outside the account: draft false, pre-release true. All three files downloaded; setup and zip match SHA256SUMS.txt, and the setup and the checksum list are byte-identical to the ones install-tested (setup aa5c08db…6ba6567).
+- The first published text was the workflow's one-line default ("Unsigned build from bcec307…"), because the notes had not been pasted into the edit box. The maintainer then pasted artifacts/release-notes-rc5.md; the published notes are identical to that file (updated 19:35 UTC). A first comparison wrongly reported a garbled ellipsis: the check read GitHub's reply in the console's code page, not UTF-8.
+- The rc.4 draft is not visible from outside the account; whether it has been deleted is not known here.
+
 ### Remaining for the M6 gate
 - Narrator by ear: done 2026-12-19 (above), for the main window, the drawing and Layer colour.
 - Physical 100-mm print check (carried over from M5; needs the user and a printer).
